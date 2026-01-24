@@ -60,7 +60,16 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2: ChillSnense is a RESTful web API to manage a `Cold Chain` system, which monitors the temperature of sensitive cargo like vaccines and frozen food during their transport. If a trucks freezer fails to maintain the cargo at the predefined temperature, the company must be notified immediately to take proper measures, not after the truck arrives at the destination and the cargo has been spoiled.
+
+### The context: Imaginary Architecture ###
+Ou APIs serves as a backend for a larger logistics platform. Of course we are building only the API here, but the full imaginary system would include these:
+1. `Sensors` which are the data producers in the system.
+2. `ChillSense API` which is our component.
+3. `Daashboard` which is a data consumer and is in fact a web interface for logistics management. The managers can see which trucks are currently *RED (unsafe)* and which ones are *GREEN (safe)*.
+
+Our API is the interm,ediate stage between trucks and the managers' screen. It keeps our data clean, by blocking invalid readings like impossible temperatures, and can be used as a reliable source of truth for retrieving shipment logs. 
+
 
 ---
 
