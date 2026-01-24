@@ -98,7 +98,20 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+:pencil2: We have defined three main concepts that map to real-world logistics entities:
+1. **Shipment**
+    This is a single trip that a truck has. It acts as the `container` for the data. 
+    - It has static details like `origin` and `destination` and of course a cargo name to distinguish between different cargo containers and make it easier to distinguish them from eachother. 
+    - It also defines the `safety rule` which is made of `minimum temperature` and `maximum temperature` for each type of the cargo. For example, a truck transporting bananas may need to kleep the temperature between 12 and 14 degrees celcius. This is obviously different if the truck is carrying a shipment of vaccines. 
+2. **Reading**
+    This is the telemetry data sent by the trucks. 
+    - The values that are sent are dynamic: `temperature`, `humidity`, `timestamp`.
+    - *Relation*: A reading cannot exist on its own and needs to be linked to a specific shipment to make sense. 
+
+3. **Alert**
+    An alert isn't a table in our database yet nit is is a key concept for the user. 
+    - An alert exists when a specific *reading* violates the *temperature minimum/maximum* constraints of its shipment.
+    - *Relation*: It is derived from the relationship that exists between a shipment's rules and a Reading's value. 
 
 ---
 
