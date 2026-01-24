@@ -113,6 +113,34 @@ This section is important because it outlines the concepts that you will later i
     - An alert exists when a specific *reading* violates the *temperature minimum/maximum* constraints of its shipment.
     - *Relation*: It is derived from the relationship that exists between a shipment's rules and a Reading's value. 
 
+**Concept Diagram**
+classDiagram
+    class Shipment {
+        Integer id
+        String name
+        String origin
+        String destination
+        Float min_temperature
+        Float max_temperature
+    }
+    class Reading {
+        Integer id
+        Float temperature
+        Float humidity
+        DateTime timestamp
+        Integer shipment_id
+    }
+    class Dashboard_Client {
+        +get_shipments()
+    }
+    class Sensor_Simulator {
+        +post_reading()
+    }
+
+    Shipment "1" -- "many" Reading : contains
+    Sensor_Simulator --> Reading : creates
+    Dashboard_Client --> Shipment : monitors
+
 ---
 
 ## API consumers
