@@ -114,6 +114,7 @@ This section is important because it outlines the concepts that you will later i
     - *Relation*: It is derived from the relationship that exists between a shipment's rules and a Reading's value. 
 
 **Concept Diagram**
+```
 classDiagram
     class Shipment {
         Integer id
@@ -130,16 +131,25 @@ classDiagram
         DateTime timestamp
         Integer shipment_id
     }
-    class Dashboard_Client {
-        +get_shipments()
+    class Alert {
+        Integer id
+        String message
+        String severity
+        Boolean is_resolved
+        Integer shipment_id
     }
-    class Sensor_Simulator {
-        +post_reading()
+    class AuditLog {
+        Integer id
+        String action
+        String details
+        DateTime timestamp
     }
 
     Shipment "1" -- "many" Reading : contains
-    Sensor_Simulator --> Reading : creates
-    Dashboard_Client --> Shipment : monitors
+    Shipment "1" -- "many" Alert : has
+    Alert "1" -- "1" Shipment : belongs_to
+
+```
 
 ---
 
