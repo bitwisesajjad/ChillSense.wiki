@@ -60,15 +60,15 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: ChillSnense is a RESTful web API to manage a `Cold Chain` system, which monitors the temperature of sensitive cargo like vaccines and frozen food during their transport. If a trucks freezer fails to maintain the cargo at the predefined temperature, the company must be notified immediately to take proper measures, not after the truck arrives at the destination and the cargo has been spoiled.
+:pencil2: ChillSense is a RESTful web API to manage a `Cold Chain` system, which monitors the temperature of sensitive cargo like vaccines and frozen food during their transport. If a trucks freezer fails to maintain the cargo at the predefined temperature, the company must be notified immediately to take proper measures, not after the truck arrives at the destination and the cargo has been spoiled.
 
 ### The context: Imaginary Architecture ###
-Ou APIs serves as a backend for a larger logistics platform. Of course we are building only the API here, but the full imaginary system would include these:
+Our API serves as a backend for a larger logistics platform. Of course we are building only the API here, but the full imaginary system would include these:
 1. `Sensors` which are the data producers in the system. They wake up every few minutes to measure temperature and humidity.
 
 2. `ChillSense API` which is our component. It receives the data sent by sensors and validates the safety rules. It also keeps a secure audit log of all user actions. 
 
-3. `Daashboard` which is a data consumer and is in fact a web interface for logistics management. The managers can see which trucks are currently *RED (unsafe)* and which ones are *GREEN (safe)*.
+3. `Dashboard` which is a data consumer and is in fact a web interface for logistics management. The managers can see which trucks are currently *RED (unsafe)* and which ones are *GREEN (safe)*.
 
 4. Alerting Service which is a background worker that checks incoming data and compares them with the safety limits. If there is a violation, it creates an alert and triggers immediate notifications via Email or SMS.
 
@@ -105,19 +105,20 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: We have defined three main concepts that map to real-world logistics entities:
+:pencil2: We have defined four main concepts that map to real-world logistics entities:
 1. **Shipment**
     This is a single trip that a truck has. It acts as the `container` for the data. 
     - It has static details like `origin` and `destination` and of course a cargo `name` to distinguish between different cargo containers and make it easier to distinguish them from eachother. 
     - It includes `status` and `created_at` to track the trips' lifecycles. 
-    - It also defines the `safety rule` which is made of `minimum temperature` and `maximum temperature` for each type of the cargo. For example, a truck transporting bananas may need to kleep the temperature between 12 and 14 degrees celcius. This is obviously different if the truck is carrying a shipment of vaccines. 
+    - It also defines the `safety rule` which is made of `minimum temperature` and `maximum temperature` for each type of the cargo. For example, a truck transporting bananas may need to keep the temperature between 12 and 14 degrees Celsius. This is obviously different if the truck is carrying a shipment of vaccines. 
 2. **Reading**
     This is the telemetry data sent by the trucks. 
-    - The values that are sent are dynamic: `temp` (temperature), `humidity`, `ts` (timestap).
+    - The values that are sent are dynamic: `temp` (temperature), `humidity`, `ts` (timestamp).
     - *Relation*: A reading cannot exist on its own and needs to be linked to a specific shipment (using `shipment_id`) to make sense. 
+    - *Identity:* A reading is uniquely identified by the combination of its `shipment_id` and `timestamp` because a single shipment cannot have two readings at the exact same millisecond.
 
 3. **Alert**
-    An alert isn't a persistent entity in our database, not just a notification. This is actually a key concept for the user.  
+    An alert is a persistent entity in our database, not just a notification. This is actually a key concept for the user.  
     - An alert exists when a specific *reading* violates the *temperature minimum/maximum* constraints of its shipment.
     - It includes fields like `severity`, `msg`, and `is_resolved` so we can track if a manager has handled the issue.
     - *Relation*: It belongs to a specific shipment.
@@ -128,7 +129,7 @@ This section is important because it outlines the concepts that you will later i
     -  it stores the `action`, `details` and `ts` (timestamp) to provide a history of all changes. 
 
 **Concept Diagram**
-```
+```mermaid
 classDiagram
     class Shipment {
         Integer id
@@ -183,9 +184,17 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: We have designed our API to support two very different types of consumers:
 
+1. **Machine-to-Machine Services** (IoT Simulator)
+This is a background Python program that acts as the "Data Producer" and we made sure it mimics the physical sensors that are installed on trucks. 
+    - **Functionality**: Its job is to create realistic telemetry data, namely temperature and humidity, and push this data to our system continuously.
+    - **How it uses the API:** it is a *write-heavy* client. It uses `POST` requests to create new shipments at the start of a trip and sends new readings every few seconds. It relies on the API to validate the data format, for example to make sure temperature is a number, and simply waits for a `201 Created` confirmation.
 
+2. **Human-usable Client** (Logistics Dashboard) 
+This is a web frontend that acts as the "Data consumer". It is the tool managers use to monitor the cargo. 
+    - **Functionality**: It visualizes the health of the supply chain. Managers use it to find trucks that are in a *Red* state (unsafe) and investigate historical data. 
+    - **How it uses the API:** It is a *read-heavy* client. It uses `GET` requests to fetch the list of active shipments. When a manager selects a truck, the dashboard uses the API to get the full history of readings to create diagrams such as line charts. This dashboard relies on the API to filter and aggregate the data so the browser doesn't crash from loading too many points.
 
 ## Related work
 <details>
@@ -207,7 +216,24 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+:pencil2: 
+
+
+**Description and Classification**:
+We researched the Maersk RCM API because it is exactly the real-world equivalent of our project. It is used by Maersk which is world's largest shipping company to track its containers. 
+
+- **Functionality**
+    It has endpoints for customers to look up the current condition of their refrigerated containers, including temperature, power status, and GPS location. 
+
+- **Classification**
+    It is a RESTful API. We classified it this way because it organizes data into logical resources, like `/containers/{container-id}`, and uses standard HTTP methods to interact with them. This proves that using a REST architecture for ChillSense is the industry standard for this type of problem.
+
+
+**Example client**
+A client for this API can be a third-party supply chain platform used by a large fruit importer (e.g., Project44 or an internal ERP system). 
+
+- **How it works**
+A logistics manager doesn't have to manually log into the Maersk website to check 500 containers. They can develop their own software that can act as the API client. It connects to the Maersk API to automatically pull the temperature logs for example every hour. If the API reports a temperature abnormality, the software creates an alert for the quality control team. Our "Logistics Dashboard" works exactly in the same manner.
 
 ---
 
@@ -215,7 +241,13 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
+
+**AI use**
+*Tool used: Gemini*
+- We designed the database schema on paper and defined the entities and relationships ourselves, but used ChatGPT to convert that design into the correct Mermaid.js syntax for the Wiki diagram.
+- We used AI as a proofreading tool to correct typos.
+
 
 ---
 
@@ -223,8 +255,8 @@ The purpose of this task is to get more familiar with what an API is. This will 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Study and research: learning flask basics & Mermaid syntax|Sajjad Ghaminejad|4 hours| 
+|Architecture and database design |Hiu Nguyen and Sajjad Ghaeminejad|3 hours| 
+|Initial project setup (Repo/Wiki)|Sajjad|1.5 hour| 
+|Writing Deliverable 1|Sajjad|2.5 hours| 
+|Double Checking the Deliverable 1 before submission|Hiu Nguyen|0.5 hour| 
