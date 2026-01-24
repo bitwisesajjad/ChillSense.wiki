@@ -6,6 +6,6 @@
 |Author 3 name| -         |                   
 |Author 4 name| -         |                               
 |Evaluation mode |       |
-|API repo|               |
+|API repo| https://github.com/bitwisesajjad/ChillSense              |
 |Client Repo|            |
 |Auxiliary service repo| |                
