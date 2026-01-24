@@ -119,36 +119,38 @@ classDiagram
     class Shipment {
         Integer id
         String name
+        String status
         String origin
         String destination
         Float min_temperature
         Float max_temperature
+        DateTime created_at
     }
     class Reading {
         Integer id
-        Float temperature
+        Float temp
         Float humidity
-        DateTime timestamp
+        DateTime ts
         Integer shipment_id
     }
     class Alert {
         Integer id
-        String message
+        String msg
         String severity
         Boolean is_resolved
+        DateTime created_at
         Integer shipment_id
     }
     class AuditLog {
         Integer id
         String action
         String details
-        DateTime timestamp
+        DateTime ts
     }
 
     Shipment "1" -- "many" Reading : contains
     Shipment "1" -- "many" Alert : has
     Alert "1" -- "1" Shipment : belongs_to
-
 ```
 
 ---
