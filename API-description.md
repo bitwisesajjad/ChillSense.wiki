@@ -86,6 +86,7 @@ Our API is the intermediate stage between trucks and the managers' screen. It ke
 | Dashboard              | GET    | /shipments/                       | List all shipments                               |
 | Dashboard              | GET    | /shipments/&lt;id&gt;/            | Get shipment details and all readings            |
 | Alerting/Monitor       | GET    | /alerts                           | Get current alerts                               |
+| Alerting/Monitor       | PUT    | /alerts/update/&lt;id&gt;/        | Update an alert                                  |
 
 
 ---
