@@ -254,8 +254,7 @@ A logistics manager doesn't have to manually log into the Maersk website to chec
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
 
 **AI use**
-*Tool used: Gemini*
-- We designed the database schema on paper and defined the entities and relationships ourselves, but used ChatGPT to convert that design into the correct Mermaid.js syntax for the Wiki diagram.
+- We designed the database schema on paper and defined the entities and relationships ourselves, but used Gemini to convert that design into the correct Mermaid.js syntax for the Wiki diagram.
 - We discussed and developed API Endpoints using word docs and sample code; just used ChatGPT to make it pretty in table format.
 - We used AI as a proofreading tool to correct typos.
 
