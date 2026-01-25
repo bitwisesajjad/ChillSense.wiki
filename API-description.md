@@ -66,11 +66,11 @@ A really short version of an overview for the RESTful Web API could be:
 Our API serves as a backend for a larger logistics platform. Of course we are building only the API here, but the full imaginary system would include these:
 1. `Sensors` which are the data producers in the system. They wake up every few minutes to measure temperature and humidity.
 
-2. `ChillSense API` which is our component. It receives the data sent by sensors and validates the safety rules. It also keeps a secure audit log of all user actions. 
+2. `ChillSense API` which is our component. It receives the data sent by sensors and validates the safety rules and automatically creates an alert if it detects a violation. It also keeps a secure audit log of all user actions. 
 
 3. `Dashboard` which is a data consumer and is in fact a web interface for logistics management. The managers can see which trucks are currently *RED (unsafe)* and which ones are *GREEN (safe)*.
 
-4. Alerting Service which is a background worker that checks incoming data and compares them with the safety limits. If there is a violation, it creates an alert and triggers immediate notifications via Email or SMS.
+4. `Alerting Service` which is a background worker that fetches the list of active alerts from the API. If it finds a new alert that was created by the API logic, it triggers a notification via email or SMS.
 
 
 Our API is the intermediate stage between trucks and the managers' screen. It keeps our data clean, by blocking invalid readings like impossible temperatures, and can be used as a reliable source of truth for retrieving shipment logs. 
@@ -108,7 +108,7 @@ This section is important because it outlines the concepts that you will later i
 :pencil2: We have defined four main concepts that map to real-world logistics entities:
 1. **Shipment**
     This is a single trip that a truck has. It acts as the `container` for the data. 
-    - It has static details like `origin` and `destination` and of course a cargo `name` to distinguish between different cargo containers and make it easier to distinguish them from eachother. 
+    - It has static details like `origin` and `destination` and of course a cargo `name` to distinguish between different cargo containers and make it easier to distinguish them from each other. 
     - It includes `status` and `created_at` to track the trips' lifecycles. 
     - It also defines the `safety rule` which is made of `minimum temperature` and `maximum temperature` for each type of the cargo. For example, a truck transporting bananas may need to keep the temperature between 12 and 14 degrees Celsius. This is obviously different if the truck is carrying a shipment of vaccines. 
 2. **Reading**
@@ -189,7 +189,7 @@ Describe at least one client and one service that could use your Web API. You mu
 1. **Machine-to-Machine Services** (IoT Simulator)
 This is a background Python program that acts as the "Data Producer" and we made sure it mimics the physical sensors that are installed on trucks. 
     - **Functionality**: Its job is to create realistic telemetry data, namely temperature and humidity, and push this data to our system continuously.
-    - **How it uses the API:** it is a *write-heavy* client. It uses `POST` requests to create new shipments at the start of a trip and sends new readings every few seconds. It relies on the API to validate the data format, for example to make sure temperature is a number, and simply waits for a `201 Created` confirmation.
+    - **How it uses the API:** It is a *write-heavy* client. It uses `POST` requests to create new shipments at the start of a trip and sends new readings every few seconds. It relies on the API to validate the data format, for example to make sure temperature is a number, and simply waits for a `201 Created` confirmation.
 
 2. **Human-usable Client** (Logistics Dashboard) 
 This is a web frontend that acts as the "Data consumer". It is the tool managers use to monitor the cargo. 
@@ -220,7 +220,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 **Description and Classification**:
-We researched the Maersk RCM API because it is exactly the real-world equivalent of our project. It is used by Maersk which is world's largest shipping company to track its containers. 
+We researched the [Maersk Remote Container Management (RCM) API](https://developer.maersk.com/) because it is exactly the real-world equivalent of our project. It is used by Maersk which is world's largest shipping company to track its containers. 
 
 - **Functionality**
     It has endpoints for customers to look up the current condition of their refrigerated containers, including temperature, power status, and GPS location. 
