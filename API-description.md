@@ -132,7 +132,7 @@ This section is important because it outlines the concepts that you will later i
     An alert is a persistent entity in our database, not just a notification. This is actually a key concept for the user.  
     - An alert exists when a specific *reading* violates the *temperature minimum/maximum* constraints of its shipment.
     - It includes fields like `severity`, `msg`, and `is_resolved` so we can track if a manager has handled the issue.
-    - *Relation*: It belongs to a specific shipment.
+    - *Relation*: It belongs to a specific shipment, but acts as a wrapper around the specific reading that caused the violation.
 
 4. **AuditLog**
     This is a security concept that we added to provide full system transparency to make sure we know who did what.
@@ -166,6 +166,7 @@ classDiagram
         Boolean is_resolved
         DateTime created_at
         Integer shipment_id
+        Integer reading_id
     }
     class AuditLog {
         Integer id
