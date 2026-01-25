@@ -62,7 +62,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 :pencil2: ChillSense is a RESTful web API to manage a `Cold Chain` system, which monitors the temperature of sensitive cargo like vaccines and frozen food during their transport. If a trucks freezer fails to maintain the cargo at the predefined temperature, the company must be notified immediately to take proper measures, not after the truck arrives at the destination and the cargo has been spoiled.
 
-### The context: Imaginary Architecture ###
+### The context: Imaginary Architecture
 Our API serves as a backend for a larger logistics platform. Of course we are building only the API here, but the full imaginary system would include these:
 1. `Sensors` which are the data producers in the system. They wake up every few minutes to measure temperature and humidity.
 
@@ -75,7 +75,17 @@ Our API serves as a backend for a larger logistics platform. Of course we are bu
 
 Our API is the intermediate stage between trucks and the managers' screen. It keeps our data clean, by blocking invalid readings like impossible temperatures, and can be used as a reliable source of truth for retrieving shipment logs. 
 
-
+### Main API Endpoints
+| Services               | Method | Endpoints                         | Description                                      |
+|------------------------|--------|-----------------------------------|--------------------------------------------------|
+| Sensors/Simulator      | POST   | /shipments/add/                   | Create a (fake) shipment                         |
+| Sensors/Simulator      | POST   | /readings/&lt;shipment&gt;/add/   | Add a reading for a shipment (auto-create alert) |
+| Dashboard              | POST   | /shipments/add/                   | Create a shipment                                |
+| Dashboard              | PUT    | /shipments/update/&lt;id&gt;/     | Update a shipment                                |
+| Dashboard              | DELETE | /shipments/delete/&lt;id&gt;/     | Delete a shipment                                |
+| Dashboard              | GET    | /shipments/                       | List all shipments                               |
+| Dashboard              | GET    | /shipments/&lt;id&gt;/            | Get shipment details and all readings            |
+| Alerting/Monitor       | GET    | /alerts                           | Get current alerts                               |
 
 
 ---
@@ -126,7 +136,7 @@ This section is important because it outlines the concepts that you will later i
 4. **AuditLog**
     This is a security concept that we added to provide full system transparency to make sure we know who did what.
     - It makes the system keep a secure audit trail. It records all critical actions like modification of a safety rule or resolution of an alert. 
-    -  it stores the `action`, `details` and `ts` (timestamp) to provide a history of all changes. 
+    - It stores the `action`, `details` and `ts` (timestamp) to provide a history of all changes. 
 
 **Concept Diagram**
 ```mermaid
@@ -163,9 +173,9 @@ classDiagram
         DateTime ts
     }
 
-    Shipment "1" -- "many" Reading : contains
-    Shipment "1" -- "many" Alert : has
-    Alert "1" -- "1" Shipment : belongs_to
+    Shipment "1" -- "many" Reading : has
+    Shipment "1" -- "many" Alert   : has
+    Alert "1"    -- "1" Reading    : belongs_to
 ```
 
 ---
@@ -246,6 +256,7 @@ A logistics manager doesn't have to manually log into the Maersk website to chec
 **AI use**
 *Tool used: Gemini*
 - We designed the database schema on paper and defined the entities and relationships ourselves, but used ChatGPT to convert that design into the correct Mermaid.js syntax for the Wiki diagram.
+- We discussed and developed API Endpoints using word docs and sample code; just used ChatGPT to make it pretty in table format.
 - We used AI as a proofreading tool to correct typos.
 
 
@@ -255,8 +266,10 @@ A logistics manager doesn't have to manually log into the Maersk website to chec
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Study and research: learning flask basics & Mermaid syntax|Sajjad Ghaminejad|4 hours| 
-|Architecture and database design |Hiu Nguyen and Sajjad Ghaeminejad|3 hours| 
-|Initial project setup (Repo/Wiki)|Sajjad|1.5 hour| 
-|Writing Deliverable 1|Sajjad|2.5 hours| 
-|Double Checking the Deliverable 1 before submission|Hiu Nguyen|0.5 hour| 
+|Project idea and discussion|Hieu Nguyen and Sajjad Ghaeminejad|9 hours|
+|Architecture and database design |Hieu Nguyen and Sajjad Ghaeminejad|3 hours|
+|Study and research: learning flask basics & Mermaid syntax|Sajjad Ghaminejad|4 hours|
+|Initial project setup (Repo/Wiki)|Sajjad Ghaeminejad|1.5 hour|
+|Writing Deliverable 1|Sajjad Ghaeminejad|2.5 hours|
+|Study and research: learning flask basics and its API method|Hieu Nguyen|1.5 hours|
+|Reviewing, Discussing & Updating Deliverable 1|Hieu Nguyen|2 hours|
