@@ -106,15 +106,15 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ## 3- ALERT model
 
-| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
-| :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
-| `id`          | Integer  | -                | Alert ID          | Primary Key         | -                         |
-| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                         |
-| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                         |
-| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                         |
-| `shipment_id` | Integer  | -                | Shipment ID       | Nullable            | FK to Shipment (SET NULL) |
-| `reading_id`  | Integer  | Unique           | Reading ID        | Nullable            | FK to Reading (SET NULL)  |
-| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                         |
+| **Name**      | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations**             |
+| :------------ | :------- | :--------------- | :-------------- | :------------------ | :------------------------ |
+| `id`          | Integer  | -                | Alert ID        | Primary Key         | -                         |
+| `msg`         | String   | Max 200 chars    | Error message   | Nullable            | -                         |
+| `severity`    | String   | Max 20 chars     | Urgency         | Default: 'warning'  | -                         |
+| `is_resolved` | Boolean  | True/False       | Status          | Default: False      | -                         |
+| `shipment_id` | Integer  | -                | Shipment ID     | Nullable            | FK to Shipment (SET NULL) |
+| `reading_id`  | Integer  | Unique           | Reading ID      | Nullable            | FK to Reading (SET NULL)  |
+| `created_at`  | DateTime | -                | Time created    | Default: Now        | -                         |
 
 ## 4. AUDITLOG model
 
@@ -216,12 +216,11 @@ erDiagram
 
 # Resources allocation
 
-| **Task** | **Student** | **Estimated time** |
-| :------: | :---------: | :----------------: |
-|Discussion|Hieu Nguyen and Sajjad Ghaeminejad|2 hours|
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|Review code|Hieu Nguyen|3 hours|
-|Review knowledge, then code and fix bugs|Hieu Nguyen|4.5 hours|
-|Review and Update Deliverable 2|Hieu Nguyen|1.5 hours|
+|                        **Task**                         |            **Student**             | **Estimated time** |
+| :-----------------------------------------------------: | :--------------------------------: | :----------------: |
+|                       Discussion                        | Hieu Nguyen and Sajjad Ghaeminejad |      2 hours       |
+| Research: SQL constraints and relationships (NULL, FKs) |         Sajjad Ghamienjad          |     3.5 hours      |
+|            Wiki Documentation (model tables)            |         Sajjad Ghamienjad          |     1.5 hours      |
+|                       Review code                       |            Hieu Nguyen             |      3 hours       |
+|        Review knowledge, then code and fix bugs         |            Hieu Nguyen             |     4.5 hours      |
+|             Review and Update Deliverable 2             |            Hieu Nguyen             |     1.5 hours      |
