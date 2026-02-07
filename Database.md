@@ -1,9 +1,9 @@
 # Important information for Deadline 2
 
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** _(see course information at [Lovelace](http://lovelace.oulu.fi))_
 
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
@@ -13,6 +13,7 @@
 In this section students must design and implement the database structure (mainly the data model).
 
 In this section you must implement:
+
 <ul>
 <li>The database table structure.</li>
 <li>The data models (ORM)</li>
@@ -48,6 +49,7 @@ You can get a maximum of 5 points after completing this section. More detailed e
 # Database design and implementation
 
 ## Database design
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -77,20 +79,28 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+:pencil2: _The table can have the following structure_
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+## 1. SHIPMENT model
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+|       **Name**        |    **Type**    |       **Restrictions**        |          **Description**           |  **Characteristics**  |     **Relations**     |
+| :-------------------: | :------------: | :---------------------------: | :--------------------------------: | :-------------------: | :-------------------: |
+| Name of the attribute | Attribute type | Values that the type can take |    Description of the attribute    | Uniquenes, default... | keys and foreign keys |
+|          id           |    Integer     |               -               | Unique identifier for the shipment |      Primary Key      |           -           |
+|         name          |     String     |      max 100 characters       |        Name of the shipment        |       Not Null        |           -           |
+|        origin         |     String     |       max 50 characters       |         Starting location          |       Not Null        |           -           |
+|      destination      |     String     |       max 50 characters       |           Final location           |       Not Null        |           -           |
+|        status         |     String     |       max 20 characters       |     Current state of shipment      |   Default: 'active'   |           -           |
+|    min_temperature    |     Float      |               -               |      Minimum safe temperature      |     Default:-25.0     |           -           |
+|    max_temperature    |     Float      |               -               |      Maximum safe temperature      |     Default:-18.0     |           -           |
+|      created_at       |    DateTime    |               -               |         Creation timestamp         | Default: Current Time |           -           |
+
+:pencil2: _Do not forget to include a diagram presenting the relations_
 
 ---
 
 ## Database implementation
+
 <details>
 <summary>
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
@@ -120,7 +130,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+:pencil2: _You do not need to write anything in this section, just complete the implementation._
 
 ---
 
@@ -128,15 +138,16 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
 
 ---
 
-# Resources allocation 
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+# Resources allocation
+
+| **Task** | **Student** | **Estimated time** |
+| :------: | :---------: | :----------------: |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
