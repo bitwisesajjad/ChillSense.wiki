@@ -85,8 +85,8 @@ Our API is the intermediate stage between trucks and the managers' screen. It ke
 | Dashboard              | DELETE | /shipments/delete/&lt;id&gt;/     | Delete a shipment                                |
 | Dashboard              | GET    | /shipments/                       | List all shipments                               |
 | Dashboard              | GET    | /shipments/&lt;id&gt;/            | Get shipment details and all readings            |
+| Dashboard              | PUT    | /alerts/update/&lt;id&gt;/        | Update an alert                                  |
 | Alerting/Monitor       | GET    | /alerts                           | Get current alerts                               |
-| Alerting/Monitor       | PUT    | /alerts/update/&lt;id&gt;/        | Update an alert                                  |
 
 
 ---
@@ -268,9 +268,9 @@ A logistics manager doesn't have to manually log into the Maersk website to chec
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Project idea and discussion|Hieu Nguyen and Sajjad Ghaeminejad|9 hours|
-|Architecture and database design |Hieu Nguyen and Sajjad Ghaeminejad|3 hours|
+|Architecture and database design |Hieu Nguyen and Sajjad Ghaeminejad|4 hours|
 |Study and research: learning flask basics & Mermaid syntax|Sajjad Ghaminejad|4 hours|
 |Initial project setup (Repo/Wiki)|Sajjad Ghaeminejad|1.5 hour|
-|Writing Deliverable 1|Sajjad Ghaeminejad|2.5 hours|
+|Writing Deliverable 1|Sajjad Ghaeminejad|4.5 hours|
 |Study and research: learning flask basics and its API method|Hieu Nguyen|1.5 hours|
-|Reviewing, Discussing & Updating Deliverable 1|Hieu Nguyen|2 hours|
+|Reviewing, Discussing & Updating Deliverable 1|Hieu Nguyen|3 hours|

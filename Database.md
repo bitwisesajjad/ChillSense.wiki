@@ -85,7 +85,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 | **Name**          | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations** |
 | :---------------- | :------- | :--------------- | :---------------- | :------------------ | :------------ |
-| `id`              | Integer  | -                | Unique identifier | Primary Key         | -             |
+| `id`              | Integer  | -                | Shipment ID       | Primary Key         | -             |
 | `name`            | String   | Max 100 chars    | Name of cargo     | Not Null            | -             |
 | `origin`          | String   | Max 50 chars     | Start location    | Not Null            | -             |
 | `destination`     | String   | Max 50 chars     | End location      | Not Null            | -             |
@@ -98,7 +98,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 | **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
 | :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
-| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                         |
+| `id`          | Integer  | -                | Reading ID        | Primary Key         | -                         |
 | `temp`        | Float    | -                | Temperature       | Not Null            | -                         |
 | `humidity`    | Float    | -                | Humidity %        | Nullable            | -                         |
 | `shipment_id` | Integer  | -                | Shipment ID       | Nullable            | FK to Shipment (SET NULL) |
@@ -108,19 +108,19 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 | **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**            |
 | :------------ | :------- | :--------------- | :---------------- | :------------------ | :----------------------- |
-| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                        |
+| `id`          | Integer  | -                | Alert ID          | Primary Key         | -                        |
 | `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                        |
 | `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                        |
 | `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                        |
-| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (CASCADE) |
-| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL) |
+| `shipment_id` | Integer  | -                | Shipment ID       | Nullable            | FK to Shipment (SET NULL)|
+| `reading_id`  | Integer  | Unique           | Reading ID        | Nullable            | FK to Reading (SET NULL) |
 | `created_at`  | DateTime | -                | Time created      | Default: Now        | -                        |
 
 ## 4. AUDITLOG model
 
 | **Name**  | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations** |
 | :-------- | :------- | :--------------- | :---------------- | :------------------ | :------------ |
-| `id`      | Integer  | -                | Unique identifier | Primary Key         | -             |
+| `id`      | Integer  | -                | AuditLog ID       | Primary Key         | -             |
 | `action`  | String   | Max 50 chars     | Action type       | Nullable            | -             |
 | `details` | String   | Max 200 chars    | Event details     | Nullable            | -             |
 | `ts`      | DateTime | -                | Time recorded     | Default: Now        | -             |
@@ -209,7 +209,8 @@ erDiagram
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
+- Copilot was used to ensure that [initdb.sh](https://github.com/bitwisesajjad/ChillSense/blob/main/postgres/init/initdb.sh) is compatible with [models.py](https://github.com/bitwisesajjad/ChillSense/blob/main/src/models.py), and for debugging (e.g. Update id sequences to prevent conflicts with future inserts)
+- AI was used to proofread and correct typos
 
 ---
 
