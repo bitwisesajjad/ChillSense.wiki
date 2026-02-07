@@ -218,8 +218,10 @@ erDiagram
 
 | **Task** | **Student** | **Estimated time** |
 | :------: | :---------: | :----------------: |
+|Discussion|Hieu Nguyen and Sajjad Ghaeminejad|2 hours|
 |          |             |                    |
 |          |             |                    |
 |          |             |                    |
-|          |             |                    |
-|          |             |                    |
+|Review code|Hieu Nguyen|3 hours|
+|Review knowledge, then code and fix bug|Hieu Nguyen|4 hours|
+|Review and Update Deliverable 2|Hieu Nguyen|1.5 hours|
