@@ -106,15 +106,15 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ## 3- ALERT model
 
-| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**            |
-| :------------ | :------- | :--------------- | :---------------- | :------------------ | :----------------------- |
-| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                        |
-| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                        |
-| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                        |
-| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                        |
-| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (CASCADE) |
-| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL) |
-| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                        |
+| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
+| :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
+| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                         |
+| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                         |
+| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                         |
+| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                         |
+| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (SET NULL) |
+| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL)  |
+| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                         |
 
 ## 4. AUDITLOG model
 
