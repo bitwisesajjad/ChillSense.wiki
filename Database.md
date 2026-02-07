@@ -81,19 +81,90 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: _The table can have the following structure_
 
-## 1. SHIPMENT model
+## 1- SHIPMENT model
 
-|       **Name**        |    **Type**    |       **Restrictions**        |          **Description**           |  **Characteristics**  |     **Relations**     |
-| :-------------------: | :------------: | :---------------------------: | :--------------------------------: | :-------------------: | :-------------------: |
-| Name of the attribute | Attribute type | Values that the type can take |    Description of the attribute    | Uniquenes, default... | keys and foreign keys |
-|          id           |    Integer     |               -               | Unique identifier for the shipment |      Primary Key      |           -           |
-|         name          |     String     |      max 100 characters       |        Name of the shipment        |       Not Null        |           -           |
-|        origin         |     String     |       max 50 characters       |         Starting location          |       Not Null        |           -           |
-|      destination      |     String     |       max 50 characters       |           Final location           |       Not Null        |           -           |
-|        status         |     String     |       max 20 characters       |     Current state of shipment      |   Default: 'active'   |           -           |
-|    min_temperature    |     Float      |               -               |      Minimum safe temperature      |     Default:-25.0     |           -           |
-|    max_temperature    |     Float      |               -               |      Maximum safe temperature      |     Default:-18.0     |           -           |
-|      created_at       |    DateTime    |               -               |         Creation timestamp         | Default: Current Time |           -           |
+| **Name**          | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations** |
+| :---------------- | :------- | :--------------- | :---------------- | :------------------ | :------------ |
+| `id`              | Integer  | -                | Unique identifier | Primary Key         | -             |
+| `name`            | String   | Max 100 chars    | Name of cargo     | Not Null            | -             |
+| `origin`          | String   | Max 50 chars     | Start location    | Not Null            | -             |
+| `destination`     | String   | Max 50 chars     | End location      | Not Null            | -             |
+| `status`          | String   | Max 20 chars     | Current state     | Default: 'active'   | -             |
+| `min_temperature` | Float    | -                | Min safe temp     | Default: -25.0      | -             |
+| `max_temperature` | Float    | -                | Max safe temp     | Default: -18.0      | -             |
+| `created_at`      | DateTime | -                | Creation time     | Default: Now        | -             |
+
+## 2- READING model
+
+| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
+| :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
+| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                         |
+| `temp`        | Float    | -                | Temperature       | Not Null            | -                         |
+| `humidity`    | Float    | -                | Humidity %        | Nullable            | -                         |
+| `shipment_id` | Integer  | -                | Shipment ID       | Nullable            | FK to Shipment (SET NULL) |
+| `ts`          | DateTime | -                | Time recorded     | Default: Now        | -                         |
+
+## 3- ALERT model
+
+| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**            |
+| :------------ | :------- | :--------------- | :---------------- | :------------------ | :----------------------- |
+| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                        |
+| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                        |
+| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                        |
+| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                        |
+| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (CASCADE) |
+| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL) |
+| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                        |
+
+## 4. AUDITLOG model
+
+| **Name**  | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations** |
+| :-------- | :------- | :--------------- | :---------------- | :------------------ | :------------ |
+| `id`      | Integer  | -                | Unique identifier | Primary Key         | -             |
+| `action`  | String   | Max 50 chars     | Action type       | Nullable            | -             |
+| `details` | String   | Max 200 chars    | Event details     | Nullable            | -             |
+| `ts`      | DateTime | -                | Time recorded     | Default: Now        | -             |
+
+```mermaid
+erDiagram
+    Shipment ||--o{ Reading : "has many"
+    Shipment ||--o{ Alert : "has many"
+    Reading ||--o{ Alert : "triggers"
+
+    Shipment {
+        int id PK
+        string name
+        string status
+        float min_temperature
+        float max_temperature
+        datetime created_at
+    }
+
+    Reading {
+        int id PK
+        float temp
+        float humidity
+        int shipment_id FK
+        datetime ts
+    }
+
+    Alert {
+        int id PK
+        string msg
+        string severity
+        boolean is_resolved
+        int shipment_id FK
+        int reading_id FK
+        datetime created_at
+    }
+
+    AuditLog {
+        int id PK
+        string action
+        string details
+        datetime ts
+    }
+```
 
 :pencil2: _Do not forget to include a diagram presenting the relations_
 
