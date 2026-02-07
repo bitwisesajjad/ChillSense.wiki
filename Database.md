@@ -108,12 +108,12 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 | **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
 | :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
-| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                         |
+| `id`          | Integer  | -                | Alert ID          | Primary Key         | -                         |
 | `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                         |
 | `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                         |
 | `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                         |
-| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (SET NULL) |
-| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL)  |
+| `shipment_id` | Integer  | -                | Shipment ID       | Nullable            | FK to Shipment (SET NULL) |
+| `reading_id`  | Integer  | Unique           | Reading ID        | Nullable            | FK to Reading (SET NULL)  |
 | `created_at`  | DateTime | -                | Time created      | Default: Now        | -                         |
 
 ## 4. AUDITLOG model
@@ -223,5 +223,5 @@ erDiagram
 |          |             |                    |
 |          |             |                    |
 |Review code|Hieu Nguyen|3 hours|
-|Review knowledge, then code and fix bug|Hieu Nguyen|4 hours|
+|Review knowledge, then code and fix bugs|Hieu Nguyen|4.5 hours|
 |Review and Update Deliverable 2|Hieu Nguyen|1.5 hours|
