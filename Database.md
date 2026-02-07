@@ -106,15 +106,15 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ## 3- ALERT model
 
-| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**            |
-| :------------ | :------- | :--------------- | :---------------- | :------------------ | :----------------------- |
-| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                        |
-| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                        |
-| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                        |
-| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                        |
-| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (CASCADE) |
-| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL) |
-| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                        |
+| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
+| :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
+| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                         |
+| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                         |
+| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                         |
+| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                         |
+| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (SET NULL) |
+| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL)  |
+| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                         |
 
 ## 4. AUDITLOG model
 
@@ -129,7 +129,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 erDiagram
     Shipment ||--o{ Reading : "has many"
     Shipment ||--o{ Alert : "has many"
-    Reading ||--o{ Alert : "triggers"
+    Reading ||--o| Alert : "triggers (1-to-1)"
 
     Shipment {
         int id PK
@@ -153,8 +153,8 @@ erDiagram
         string msg
         string severity
         boolean is_resolved
-        int shipment_id FK
-        int reading_id FK
+        int shipment_id FK "Code says: SET NULL"
+        int reading_id FK "Code says: SET NULL"
         datetime created_at
     }
 
