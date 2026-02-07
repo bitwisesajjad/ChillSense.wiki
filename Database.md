@@ -83,47 +83,47 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ## 1- SHIPMENT model
 
-| **Name**          | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations** |
-| :---------------- | :------- | :--------------- | :---------------- | :------------------ | :------------ |
-| `id`              | Integer  | -                | Unique identifier | Primary Key         | -             |
-| `name`            | String   | Max 100 chars    | Name of cargo     | Not Null            | -             |
-| `origin`          | String   | Max 50 chars     | Start location    | Not Null            | -             |
-| `destination`     | String   | Max 50 chars     | End location      | Not Null            | -             |
-| `status`          | String   | Max 20 chars     | Current state     | Default: 'active'   | -             |
-| `min_temperature` | Float    | -                | Min safe temp     | Default: -25.0      | -             |
-| `max_temperature` | Float    | -                | Max safe temp     | Default: -18.0      | -             |
-| `created_at`      | DateTime | -                | Creation time     | Default: Now        | -             |
+| **Name**          | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations** |
+| :---------------- | :------- | :--------------- | :-------------- | :------------------ | :------------ |
+| `id`              | Integer  | -                | Shipment ID     | Primary Key         | -             |
+| `name`            | String   | Max 100 chars    | Name of cargo   | Not Null            | -             |
+| `origin`          | String   | Max 50 chars     | Start location  | Not Null            | -             |
+| `destination`     | String   | Max 50 chars     | End location    | Not Null            | -             |
+| `status`          | String   | Max 20 chars     | Current state   | Default: 'active'   | -             |
+| `min_temperature` | Float    | -                | Min safe temp   | Default: -25.0      | -             |
+| `max_temperature` | Float    | -                | Max safe temp   | Default: -18.0      | -             |
+| `created_at`      | DateTime | -                | Creation time   | Default: Now        | -             |
 
 ## 2- READING model
 
-| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
-| :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
-| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                         |
-| `temp`        | Float    | -                | Temperature       | Not Null            | -                         |
-| `humidity`    | Float    | -                | Humidity %        | Nullable            | -                         |
-| `shipment_id` | Integer  | -                | Shipment ID       | Nullable            | FK to Shipment (SET NULL) |
-| `ts`          | DateTime | -                | Time recorded     | Default: Now        | -                         |
+| **Name**      | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations**             |
+| :------------ | :------- | :--------------- | :-------------- | :------------------ | :------------------------ |
+| `id`          | Integer  | -                | Reading ID      | Primary Key         | -                         |
+| `temp`        | Float    | -                | Temperature     | Not Null            | -                         |
+| `humidity`    | Float    | -                | Humidity %      | Nullable            | -                         |
+| `shipment_id` | Integer  | -                | Shipment ID     | Nullable            | FK to Shipment (SET NULL) |
+| `ts`          | DateTime | -                | Time recorded   | Default: Now        | -                         |
 
 ## 3- ALERT model
 
-| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**             |
-| :------------ | :------- | :--------------- | :---------------- | :------------------ | :------------------------ |
-| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                         |
-| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                         |
-| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                         |
-| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                         |
-| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (SET NULL) |
-| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL)  |
-| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                         |
+| **Name**      | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations**            |
+| :------------ | :------- | :--------------- | :---------------- | :------------------ | :----------------------- |
+| `id`          | Integer  | -                | Unique identifier | Primary Key         | -                        |
+| `msg`         | String   | Max 200 chars    | Error message     | Nullable            | -                        |
+| `severity`    | String   | Max 20 chars     | Urgency           | Default: 'warning'  | -                        |
+| `is_resolved` | Boolean  | True/False       | Status            | Default: False      | -                        |
+| `shipment_id` | Integer  | -                | Shipment ID       | Not Null            | FK to Shipment (CASCADE) |
+| `reading_id`  | Integer  | -                | Reading ID        | Nullable            | FK to Reading (SET NULL) |
+| `created_at`  | DateTime | -                | Time created      | Default: Now        | -                        |
 
 ## 4. AUDITLOG model
 
-| **Name**  | **Type** | **Restrictions** | **Description**   | **Characteristics** | **Relations** |
-| :-------- | :------- | :--------------- | :---------------- | :------------------ | :------------ |
-| `id`      | Integer  | -                | Unique identifier | Primary Key         | -             |
-| `action`  | String   | Max 50 chars     | Action type       | Nullable            | -             |
-| `details` | String   | Max 200 chars    | Event details     | Nullable            | -             |
-| `ts`      | DateTime | -                | Time recorded     | Default: Now        | -             |
+| **Name**  | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations** |
+| :-------- | :------- | :--------------- | :-------------- | :------------------ | :------------ |
+| `id`      | Integer  | -                | AuditLog ID     | Primary Key         | -             |
+| `action`  | String   | Max 50 chars     | Action type     | Nullable            | -             |
+| `details` | String   | Max 200 chars    | Event details   | Nullable            | -             |
+| `ts`      | DateTime | -                | Time recorded   | Default: Now        | -             |
 
 ```mermaid
 erDiagram
@@ -209,7 +209,8 @@ erDiagram
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
+- Copilot was used to ensure that [initdb.sh](https://github.com/bitwisesajjad/ChillSense/blob/main/postgres/init/initdb.sh) is compatible with [models.py](https://github.com/bitwisesajjad/ChillSense/blob/main/src/models.py), and for debugging (e.g. Update id sequences to prevent conflicts with future inserts)
+- AI was used to proofread and correct typos
 
 ---
 
