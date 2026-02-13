@@ -80,17 +80,17 @@ Our API is the intermediate stage between trucks and the managers' screen. It ke
 
 ### Main API Endpoints
 
-| Services          | Method | Endpoints                       | Description                                      |
-| ----------------- | ------ | ------------------------------- | ------------------------------------------------ |
-| Sensors/Simulator | POST   | /shipments/add/                 | Create a (fake) shipment                         |
-| Sensors/Simulator | POST   | /readings/&lt;shipment&gt;/add/ | Add a reading for a shipment (auto-create alert) |
-| Dashboard         | POST   | /shipments/add/                 | Create a shipment                                |
-| Dashboard         | PUT    | /shipments/update/&lt;id&gt;/   | Update a shipment                                |
-| Dashboard         | DELETE | /shipments/delete/&lt;id&gt;/   | Delete a shipment                                |
-| Dashboard         | GET    | /shipments/                     | List all shipments                               |
-| Dashboard         | GET    | /shipments/&lt;id&gt;/          | Get shipment details and all readings            |
-| Dashboard         | PUT    | /alerts/update/&lt;id&gt;/      | Update an alert                                  |
-| Alerting/Monitor  | GET    | /alerts                         | Get current alerts                               |
+| Services          | Method | Endpoints example                     | Description                                      |
+| ----------------- | ------ | ------------------------------------- | ------------------------------------------------ |
+| Sensors/Simulator | POST   | /api/shipments                        | Create a (fake) shipment                         |
+| Sensors/Simulator | POST   | /api/shipments/{shipment_id}/readings/| Add a reading for a shipment (auto-create alert as business logic) |
+| Dashboard         | POST   | /api/shipments                        | Create a shipment                                |
+| Dashboard         | PUT    | /api/shipments/{shipment_id}/         | Update a shipment                                |
+| Dashboard         | DELETE | /api/shipments/{shipment_id}/         | Delete a shipment                                |
+| Dashboard         | GET    | /api/shipments/                       | List all shipments                               |
+| Dashboard         | GET    | /api/shipments/{shipment_id}/         | Get shipment details and all readings            |
+| Dashboard         | PUT    | /api/alerts/{alert_id}/               | Update an alert                                  |
+| Alerting/Monitor  | GET    | /api/alerts                           | Get current alerts                               |
 
 ---
 
