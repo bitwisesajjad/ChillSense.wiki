@@ -109,8 +109,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 <details>
 <summary>
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
+</summary>  
 <bloquote>
 <strong>The code repository must contain: </strong>
 <ol>
@@ -143,6 +142,52 @@ In this section it is your responsibility that your API handles requests correct
 
 :pencil2: _Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests._
 
+### Functional Testing Reflection
+
+We implemented a functional ing script using **pytest** and Flask’s test client to verify that all of our methods of Shipments and Readings resources work correctly.
+
+The tests simulate real HTTP requests to the API endpoints and validate the following cases:
+
+- Correct HTTP status codes
+- Correct JSON response structure
+- Presence of the `Location` header for `201 Created`
+- Proper handling of invalid requests
+
+Both successful and failing scenarios were tested.
+
+#### Main issues detected thanks to functional testing
+
+1. **Error handler signature problem**
+
+   During testing, a `TypeError` was detected in the custom 404 error handler.  
+   Flask automatically passes the error object to error handlers, but the function did not accept any parameters. After modifying the handler to accept the error argument, the issue was resolved.
+
+2. **Application factory test configuration**
+
+   Initially, the application factory did not allow a separate configuration for testing.  
+   This made it difficult to run tests without Docker and PostgreSQL.  
+   We updated `create_app()` to accept a test configuration so that tests can run using an in-memory SQLite database.
+
+3. **Validation of error responses**
+
+   Functional tests verified that the API correctly handles invalid requests:
+   - `415 Unsupported Media Type` is returned when JSON is missing.
+   - `400 Bad Request` is returned when schema validation fails.
+   - `404 Not Found` is returned for non-existing resources.
+   - `403 Forbidden` is returned when deleting a shipment without a valid API key.
+
+4. **Delete operation verification**
+
+   Our tests confirmed that after deleting a shipment, subsequent GET requests return `404 Not Found`, ensuring that the resource was properly removed from the database.
+
+---
+
+The functional tests help us check whether:
+
+- All supported HTTP methods work as expected.
+- Error handling behaves consistently.
+- The API respects REST principles in terms of response codes and behavior.
+
 ---
 
 ## REST conformance
@@ -160,27 +205,20 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-# REST Conformance
-
 The ChillSense API follows REST architectural principles as described below.
 
 ---
 
 ## 1. Addressability
 
-Each resource is uniquely identified by a URI.
-
-The API exposes the following resource URIs:
+Each resource is uniquely identified by a URI. The API exposes the following resource URIs:
 
 - `/api/shipments`
 - `/api/shipments/<shipment>`
 - `/api/shipments/<shipment>/readings`
 - `/api/shipments/<shipment>/readings/<reading>`
 
-Shipments and readings are treated as separate resources.  
-Readings are nested under shipments to reflect the logical relationship between them.
-
-Each individual resource can be directly accessed using its URI.
+Shipments and readings are treated as separate resources. Readings are nested under shipments to reflect the logical relationship between them. Each individual resource can be directly accessed using its URI.
 
 ---
 
@@ -190,24 +228,24 @@ The API uses HTTP methods consistently and according to REST principles.
 
 ### Shipments Collection
 
-- `GET /api/shipments` → Retrieve all shipments
-- `POST /api/shipments` → Create a new shipment
+- `GET /api/shipments` Retrieve all shipments
+- `POST /api/shipments` Create a new shipment
 
 ### Shipment Item
 
-- `GET /api/shipments/<shipment>` → Retrieve a specific shipment
-- `PUT /api/shipments/<shipment>` → Update a shipment
-- `DELETE /api/shipments/<shipment>` → Delete a shipment
+- `GET /api/shipments/<shipment>` Retrieve a specific shipment
+- `PUT /api/shipments/<shipment>` Update a shipment
+- `DELETE /api/shipments/<shipment>` Delete a shipment
 
 ### Readings Collection
 
-- `GET /api/shipments/<shipment>/readings` → Retrieve readings of a shipment
-- `POST /api/shipments/<shipment>/readings` → Create a reading for a shipment
+- `GET /api/shipments/<shipment>/readings` Retrieve readings of a shipment
+- `POST /api/shipments/<shipment>/readings`Create a reading for a shipment
 
 ### Reading Item
 
-- `GET /api/shipments/<shipment>/readings/<reading>` → Retrieve a reading
-- `PUT /api/shipments/<shipment>/readings/<reading>` → Update a reading
+- `GET /api/shipments/<shipment>/readings/<reading>` Retrieve a reading
+- `PUT /api/shipments/<shipment>/readings/<reading>` Update a reading
 
 Each HTTP method has a clear and consistent responsibility across resources.
 
@@ -283,6 +321,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 ---
 
 :pencil2: _Write your text here_
+
 - 2 converters have been defined:
   - `ShipmentConverter`: converts `shipment_id` on the URL into a `Shipment object`.
   - `ReadingConverter`: converts `reading_id` on URL into `Reading object`.
@@ -292,6 +331,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
   - /shipments/shipment:shipment/readings/reading:reading: both shipment and reading use converters. It converts `shipment_id` and `reading_id` to `objects`.
 - Benefits: helps to make code shorter, reduces duplication of methods. Reduces manual error handling.
 - Trade-off: can make the code harder to read for new developers
+
 ---
 
 ### Schema Validation
@@ -308,6 +348,7 @@ Write a short description of your JSON schemas, including key decision making fo
 ---
 
 :pencil2: _Write your text here_
+
 - The APIs use JSON Schema to validate input data for the resources: Shipment and Reading. Each model has a static `json_schema()` function that returns the schema for validation.
 - The required fields are clearly specified:
   - Shipment: name, origin, and destination are mandatory.
@@ -315,6 +356,7 @@ Write a short description of your JSON schemas, including key decision making fo
 - And the data types of each field are clearly defined as string, number etc.
 - Reasons for choosing validation: ensures data is valid before adding to the database, facilitates debugging with detailed error codes for both developers and clients.
 - Comment: Pydantic maybe a good alternative to consider.
+
 ---
 
 ### Caching
@@ -348,6 +390,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 :pencil2: _Write your text here_
+
 - Each API Key can be associated with a specific shipment or as an admin key (full privileges). We are currently focusing on endpoints requiring changes to database data:
   - Deleting a shipment: Only allowed with the admin API Key.
   - API Key is sent via header (Shipmenthub-Api-Key: <API_KEY>) for authentication.
@@ -355,6 +398,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 - API Key Distribution Plan:
   - API Keys will be generated and stored in the database upon system initialization
   - Users will receive API Keys via email, SMS, or the management UI (not implemented yet).
+
 ---
 
 # Use of AI
@@ -367,18 +411,10 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 # Resources allocation
 
-| **Task** | **Student** | **Estimated time** |
-| :------: | :---------: | :----------------: |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-
-
-|                           **Task**                             |            **Student**             | **Estimated time** |
-| :----------------------------------------------------------:   | :--------------------------------: | :----------------: |
-|                                                                |         Sajjad Ghaminejad          |      4 hours       |
-|                                                                |         Sajjad Ghaeminejad         |      1.5 hour      |
-|                                                                |         Sajjad Ghaeminejad         |     4.5 hours      |
-| Review code, improve code, support tasks plan to keep on track |            Hieu Nguyen             |       9 hours      |
-| Updated db_init, and do extras task in this phase, improve code|            Hieu Nguyen             |       9 hours      |
+|                            **Task**                             |    **Student**     | **Estimated time** |
+| :-------------------------------------------------------------: | :----------------: | :----------------: |
+|                                                                 | Sajjad Ghaminejad  |      4 hours       |
+|                                                                 | Sajjad Ghaeminejad |      1.5 hour      |
+|                                                                 | Sajjad Ghaeminejad |     4.5 hours      |
+| Review code, improve code, support tasks plan to keep on track  |    Hieu Nguyen     |      9 hours       |
+| Updated db_init, and do extras task in this phase, improve code |    Hieu Nguyen     |      9 hours       |
