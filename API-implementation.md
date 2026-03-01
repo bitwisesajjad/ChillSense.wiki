@@ -160,10 +160,6 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-:pencil2: _Write your text here_
-
-## REST Conformance
-
 The ChillSense API follows REST architectural principles in the following ways:
 
 ### 1. Resource-centered Design
