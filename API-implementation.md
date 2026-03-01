@@ -61,8 +61,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |     Health Check     |          /health          |           Basic service health check            |        GET        |     Yes     |
 | Shipments Collection |      /api/shipments       |   List all shipments / Create a new shipment    |     GET, POST     |     Yes     |
 |    Shipment Item     | /api/shipments/<shipment> | Retrieve / Update / Delete a specific shipment  | GET, PUT, DELETE  |     Yes     |
-| Readings Collection  |       /api/readings       |    List all readings / Create a new reading     |     GET, POST     |     Yes     |
-|     Reading Item     |  /api/readings/<reading>  |  Retrieve / Update / Delete a specific reading  | GET, PUT, DELETE  |     Yes     |
+| Readings Collection  | /api/shipments//readings  |       List/Create readings for a shipment       |     GET, POST     |     Yes     |
+|     Reading Item     | /api/shipments//readings  |      Retrieve / Update a specific reading       |     GET, PUT      |     Yes     |
 
 ---
 
@@ -160,68 +160,100 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-The ChillSense API follows REST architectural principles in the following ways:
+# REST Conformance
 
-### 1. Resource-centered Design
+The ChillSense API follows REST architectural principles as described below.
 
-Our ChillSense API is designed around these resources:
+---
 
-- Shipments
-- Readings
+## 1. Addressability
 
-Each resource is exposed through using a URI structure that is not only clear but also consistent:
+Each resource is uniquely identified by a URI.
 
-- /api/shipments
-- /api/shipments/<shipment>
-- /api/readings
-- /api/readings/<reading>
+The API exposes the following resource URIs:
 
-Resources represent entities in the system and are mapped directly to database models.
+- `/api/shipments`
+- `/api/shipments/<shipment>`
+- `/api/shipments/<shipment>/readings`
+- `/api/shipments/<shipment>/readings/<reading>`
 
-### 2. Correct use of HTTP methods
+Shipments and readings are treated as separate resources.  
+Readings are nested under shipments to reflect the logical relationship between them.
 
-The API correctly uses HTTP methods according to REST principles:
+Each individual resource can be directly accessed using its URI.
 
-- GET: Retrieve resources
-- POST: Create new resources
-- PUT: Update existing resources
-- DELETE: Remove resources
+---
 
-Each method has a single responsibility, which we have defined clearly, and operates on the correct resource URI.
+## 2. Uniform Interface
 
-### 3. Statelessness
+The API uses HTTP methods consistently and according to REST principles.
+
+### Shipments Collection
+
+- `GET /api/shipments` → Retrieve all shipments
+- `POST /api/shipments` → Create a new shipment
+
+### Shipment Item
+
+- `GET /api/shipments/<shipment>` → Retrieve a specific shipment
+- `PUT /api/shipments/<shipment>` → Update a shipment
+- `DELETE /api/shipments/<shipment>` → Delete a shipment
+
+### Readings Collection
+
+- `GET /api/shipments/<shipment>/readings` → Retrieve readings of a shipment
+- `POST /api/shipments/<shipment>/readings` → Create a reading for a shipment
+
+### Reading Item
+
+- `GET /api/shipments/<shipment>/readings/<reading>` → Retrieve a reading
+- `PUT /api/shipments/<shipment>/readings/<reading>` → Update a reading
+
+Each HTTP method has a clear and consistent responsibility across resources.
+
+---
+
+## 3. Statelessness
 
 The API is stateless:
 
-- Each request contains all the information required to process it.
-- The server never stores client session state between requests.
+- Each request contains all the information needed to process it.
+- The server does not store session data between requests.
 - Resource identification is handled through URL parameters.
-
-### 4. Uniform interface
-
-The API follows a consistent URL pattern:
-
-- Collection endpoints for listing/creating resources
-- Item endpoints for retrieving/updating/deleting specific resources
-
-This uniform structure makes the API predictable and easy to use.
-
-### 5. Proper HTTP status codes
-
-The API returns appropriate HTTP status codes, such as:
-
-- 200 OK for successful retrieval
-- 201 Created for successful creation
-- 204 No Content for successful deletion
-- 404 Not Found when a resource does not exist
-- 400 Bad Request for invalid input
-
-### 6. JSON representation
-
-Our resources are represented in JSON format.
-Request and response bodies use JSON to exchange data between client and server.
+- Authentication (for DELETE operations) is handled using a request header (`Shipmenthub-Api-Key`) without maintaining server-side sessions.
 
 ---
+
+## 4. Connectedness
+
+When new resources are created using `POST`, the API returns:
+
+- `201 Created`
+- A `Location` header pointing to the URI of the newly created resource.
+
+---
+
+## 5. Proper Use of HTTP Status Codes
+
+The API returns appropriate HTTP status codes:
+
+- `200 OK` → Successful retrieval or update
+- `201 Created` → Successful creation
+- `204 No Content` → Successful deletion
+- `400 Bad Request` → Invalid input (e.g., schema validation errors)
+- `403 Forbidden` → Missing or invalid API key
+- `404 Not Found` → Resource does not exist
+- `415 Unsupported Media Type` → Missing or invalid JSON body
+
+---
+
+## 6. JSON Representation
+
+All resources are represented using JSON.
+
+- Request bodies must be valid JSON.
+- Responses return JSON objects or arrays.
+- Input data is validated using JSON schema validation before being stored.
 
 ---
 
