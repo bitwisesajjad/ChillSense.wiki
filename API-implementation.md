@@ -411,10 +411,11 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 # Resources allocation
 
-|                            **Task**                             |    **Student**     | **Estimated time** |
-| :-------------------------------------------------------------: | :----------------: | :----------------: |
-|                                                                 | Sajjad Ghaminejad  |      4 hours       |
-|                                                                 | Sajjad Ghaeminejad |      1.5 hour      |
-|                                                                 | Sajjad Ghaeminejad |     4.5 hours      |
-| Review code, improve code, support tasks plan to keep on track  |    Hieu Nguyen     |      9 hours       |
-| Updated db_init, and do extras task in this phase, improve code |    Hieu Nguyen     |      9 hours       |
+|                                                         **Task**                                                          |    **Student**     | **Estimated time** |
+| :-----------------------------------------------------------------------------------------------------------------------: | :----------------: | :----------------: |
+| Improved code quality and refactored duplicate logic (pylint fixes, docstrings, removed unused imports, reduced warnings) | Sajjad Ghaminejad  |      2 hours       |
+|                       Implemented Readings API (GET, POST, PUT) with validation and DB integration                        | Sajjad Ghaeminejad |      5 hours       |
+|                    Implemented Shipment API (GET, POST, PUT, DELETE) with full CRUD and error handling                    | Sajjad Ghaeminejad |      7 hours       |
+|                  Dockerized API application and configured PostgreSQL integration and DB initialization                   | Sajjad Ghaeminejad |     2.5 hours      |
+|                              Review code, improve code, support tasks plan to keep on track                               |    Hieu Nguyen     |      9 hours       |
+|                              Updated db_init, and do extras task in this phase, improve code                              |    Hieu Nguyen     |      9 hours       |
