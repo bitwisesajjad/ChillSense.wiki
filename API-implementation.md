@@ -1,9 +1,9 @@
 # Important information for Deadline 3
 
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 3** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 3** _(see course information at [Lovelace](http://lovelace.oulu.fi))_
 
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
@@ -21,6 +21,7 @@ In this section you must implement a RESTful API. <strong>The minimum requiremen
 </details>
 
 ---
+
 <details>
 <summary>
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 21 points)</strong>
@@ -44,7 +45,7 @@ You can get a maximum of 21 points after completing this section. More detailed 
 </summary>
 
 <bloquote>
-A list of all resourcess. Each resource should include its URL, a short description and supported methods. You should mark also which is the name of the class implementing the resource (if you have implemented such resource) Consider that you do not need to implement every resource you initially planned. &nbsp; The minimum requirements are summarized in the <a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum requirements section</a> from the Project work assignment. 
+A list of all resourcess. Each resource should include its URL, a short description and supported methods. You should mark also which is the name of the class implementing the resource (if you have implemented such resource) Consider that you do not need to implement every resource you initially planned. &nbsp; The minimum requirements are summarized in the <a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum requirements section</a> from the Project work assignment.
 
 </bloquote>
 
@@ -52,16 +53,21 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
+:pencil2: _List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning_
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|    Resource name     |       Resource url        |              Resource description               | Supported Methods | Implemented |
+| :------------------: | :-----------------------: | :---------------------------------------------: | :---------------: | :---------: |
+| API Root (Blueprint) |           /api            | API entry point (prefix for all REST resources) |         -         |     Yes     |
+|     Health Check     |          /health          |           Basic service health check            |        GET        |     Yes     |
+| Shipments Collection |      /api/shipments       |   List all shipments / Create a new shipment    |     GET, POST     |     Yes     |
+|    Shipment Item     | /api/shipments/<shipment> | Retrieve / Update / Delete a specific shipment  | GET, PUT, DELETE  |     Yes     |
+| Readings Collection  |       /api/readings       |    List all readings / Create a new reading     |     GET, POST     |     Yes     |
+|     Reading Item     |  /api/readings/<reading>  |  Retrieve / Update / Delete a specific reading  | GET, PUT, DELETE  |     Yes     |
 
 ---
 
 ## Basic implementation
+
 <details>
 <summary>
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
@@ -86,18 +92,20 @@ A list of all resourcess. Each resource should include its URL, a short descript
 </ol>
 <em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
 
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
+<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail).
 &nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.</strong>
 </bloquote>
 
 </details>
 
 ---
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+
+:pencil2: _You do not need to write anything in this section, just complete the implementation._
 
 ---
 
 ### RESTful API testing
+
 <details>
 <summary>
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
@@ -132,7 +140,8 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+
+:pencil2: _Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests._
 
 ---
 
@@ -151,7 +160,72 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: _Write your text here_
+
+## REST Conformance
+
+The ChillSense API follows REST architectural principles in the following ways:
+
+### 1. Resource-centered Design
+
+Our ChillSense API is designed around these resources:
+
+- Shipments
+- Readings
+
+Each resource is exposed through using a URI structure that is not only clear but also consistent:
+
+- /api/shipments
+- /api/shipments/<shipment>
+- /api/readings
+- /api/readings/<reading>
+
+Resources represent entities in the system and are mapped directly to database models.
+
+### 2. Correct use of HTTP methods
+
+The API correctly uses HTTP methods according to REST principles:
+
+- GET: Retrieve resources
+- POST: Create new resources
+- PUT: Update existing resources
+- DELETE: Remove resources
+
+Each method has a single responsibility, which we have defined clearly, and operates on the correct resource URI.
+
+### 3. Statelessness
+
+The API is stateless:
+
+- Each request contains all the information required to process it.
+- The server never stores client session state between requests.
+- Resource identification is handled through URL parameters.
+
+### 4. Uniform interface
+
+The API follows a consistent URL pattern:
+
+- Collection endpoints for listing/creating resources
+- Item endpoints for retrieving/updating/deleting specific resources
+
+This uniform structure makes the API predictable and easy to use.
+
+### 5. Proper HTTP status codes
+
+The API returns appropriate HTTP status codes, such as:
+
+- 200 OK for successful retrieval
+- 201 Created for successful creation
+- 204 No Content for successful deletion
+- 404 Not Found when a resource does not exist
+- 400 Bad Request for invalid input
+
+### 6. JSON representation
+
+Our resources are represented in JSON format.
+Request and response bodies use JSON to exchange data between client and server.
+
+---
 
 ---
 
@@ -180,7 +254,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: _Write your text here_
 
 ---
 
@@ -197,7 +271,7 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: _Write your text here_
 
 ---
 
@@ -214,7 +288,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: _Write your text here_
 
 ---
 
@@ -231,7 +305,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: _Write your text here_
 
 ---
 
@@ -239,16 +313,15 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
 
 ---
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
 
-
+| **Task** | **Student** | **Estimated time** |
+| :------: | :---------: | :----------------: |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
