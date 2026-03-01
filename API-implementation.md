@@ -251,7 +251,15 @@ Write a short rationale of how URL converters are used, including your thoughts 
 ---
 
 :pencil2: _Write your text here_
-
+- 2 converters have been defined:
+  - `ShipmentConverter`: converts `shipment_id` on the URL into a `Shipment object`.
+  - `ReadingConverter`: converts `reading_id` on URL into `Reading object`.
+- URLs using converters:
+  - /shipments/shipment:shipment: converts `shipment_id` to a `Shipment object`.
+  - /shipments/shipment:shipment/readings: converts `shipment_id` to a `Shipment object`.
+  - /shipments/shipment:shipment/readings/reading:reading: both shipment and reading use converters. It converts `shipment_id` and `reading_id` to `objects`.
+- Benefits: helps to make code shorter, reduces duplication of methods. Reduces manual error handling.
+- Trade-off: can make the code harder to read for new developers
 ---
 
 ### Schema Validation
@@ -268,7 +276,13 @@ Write a short description of your JSON schemas, including key decision making fo
 ---
 
 :pencil2: _Write your text here_
-
+- The APIs use JSON Schema to validate input data for the resources: Shipment and Reading. Each model has a static `json_schema()` function that returns the schema for validation.
+- The required fields are clearly specified:
+  - Shipment: name, origin, and destination are mandatory.
+  - Reading: temp and shipment_id are mandatory.
+- And the data types of each field are clearly defined as string, number etc.
+- Reasons for choosing validation: ensures data is valid before adding to the database, facilitates debugging with detailed error codes for both developers and clients.
+- Comment: Pydantic maybe a good alternative to consider.
 ---
 
 ### Caching
@@ -302,7 +316,13 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 :pencil2: _Write your text here_
-
+- Each API Key can be associated with a specific shipment or as an admin key (full privileges). We are currently focusing on endpoints requiring changes to database data:
+  - Deleting a shipment: Only allowed with the admin API Key.
+  - API Key is sent via header (Shipmenthub-Api-Key: <API_KEY>) for authentication.
+- Reasons for choosing API Keys: simple, easy to deploy for small systems, and easy to manage access rights.
+- API Key Distribution Plan:
+  - API Keys will be generated and stored in the database upon system initialization
+  - Users will receive API Keys via email, SMS, or the management UI (not implemented yet).
 ---
 
 # Use of AI
@@ -321,3 +341,12 @@ Explain your authentication scheme here. Describe the authentication requirement
 |          |             |                    |
 |          |             |                    |
 |          |             |                    |
+
+
+|                           **Task**                             |            **Student**             | **Estimated time** |
+| :----------------------------------------------------------:   | :--------------------------------: | :----------------: |
+|                                                                |         Sajjad Ghaminejad          |      4 hours       |
+|                                                                |         Sajjad Ghaeminejad         |      1.5 hour      |
+|                                                                |         Sajjad Ghaeminejad         |     4.5 hours      |
+| Review code, improve code, support tasks plan to keep on track |            Hieu Nguyen             |       9 hours      |
+| Updated db_init, and do extras task in this phase, improve code|            Hieu Nguyen             |       9 hours      |
