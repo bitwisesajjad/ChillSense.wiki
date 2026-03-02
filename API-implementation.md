@@ -374,6 +374,12 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 :pencil2: _Write your text here_
 
+- The system uses Flask-Caching with FileSystemCache to store server-side cache. The cache is configured in `src/__init__.py`:
+  - CACHE_TYPE = "FileSystemCache"
+  - CACHE_DIR = instance/cache
+- This helps increase performance for GET endpoints, reducing database query load.
+- `GET /api/shipments` uses cache. Because the shipment list is frequently queried and doesn't require constant updates from the sensors, caching helps reduce the load on the database.
+- Manual Cache Clearing: when data changes occur (POST, PUT, DELETE), the cache will be manually cleared using the _clear_cache() function.
 ---
 
 ### Authentication
@@ -409,7 +415,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 We used AI as a proofreading tool to correct typos.
-And to fix something like cache, because our project structure differs from exercise 2, so it's need something else like `cache.init_app(app)` as an example
+And to fix something in cache. Because our project structure differs from exercise 2, so it needs something else like `cache.init_app(app)`; and does not need `page` in cache key, since our project currently get all `shipments` from db instead of pagination.
 
 # Resources allocation
 
