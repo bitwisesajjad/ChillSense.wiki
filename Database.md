@@ -83,6 +83,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ## 1- SHIPMENT model
 
+This is the main entity in the system. It represents one transport trip and holds all the key details like the cargo name, route, and the allowed temperature range. Everything else (readings, alerts) is linked to a shipment.
+
 | **Name**          | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations** |
 | :---------------- | :------- | :--------------- | :-------------- | :------------------ | :------------ |
 | `id`              | Integer  | -                | Shipment ID     | Primary Key         | -             |
@@ -96,6 +98,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ## 2- READING model
 
+A single data point sent by the sensor on a truck. It gets the temperature and humidity at a specific time during a shipment.
+
 | **Name**      | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations**             |
 | :------------ | :------- | :--------------- | :-------------- | :------------------ | :------------------------ |
 | `id`          | Integer  | -                | Reading ID      | Primary Key         | -                         |
@@ -105,6 +109,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | `ts`          | DateTime | -                | Time recorded   | Default: Now        | -                         |
 
 ## 3- ALERT model
+
+It is created automatically when a reading goes outside the shipment's restricted temperature range. It tracks the severity and whether it is resolved yet.
 
 | **Name**      | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations**             |
 | :------------ | :------- | :--------------- | :-------------- | :------------------ | :------------------------ |
@@ -117,6 +123,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | `created_at`  | DateTime | -                | Time created    | Default: Now        | -                         |
 
 ## 4. AUDITLOG model
+
+Keeps a record of important actions in the system, like changing safety thresholds or resolving an alert. Useful for knowing what happened and when.
 
 | **Name**  | **Type** | **Restrictions** | **Description** | **Characteristics** | **Relations** |
 | :-------- | :------- | :--------------- | :-------------- | :------------------ | :------------ |
