@@ -55,14 +55,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: _List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning_
 
-|    Resource name     |       Resource url        |              Resource description               | Supported Methods | Implemented |
-| :------------------: | :-----------------------: | :---------------------------------------------: | :---------------: | :---------: |
-| API Root (Blueprint) |           /api            | API entry point (prefix for all REST resources) |         -         |     Yes     |
-|     Health Check     |          /health          |           Basic service health check            |        GET        |     Yes     |
-| Shipments Collection |      /api/shipments       |   List all shipments / Create a new shipment    |     GET, POST     |     Yes     |
-|    Shipment Item     | /api/shipments/<shipment> | Retrieve / Update / Delete a specific shipment  | GET, PUT, DELETE  |     Yes     |
-| Readings Collection  | /api/shipments//readings  |       List/Create readings for a shipment       |     GET, POST     |     Yes     |
-|     Reading Item     | /api/shipments//readings  |      Retrieve / Update a specific reading       |     GET, PUT      |     Yes     |
+|    Resource name     |                    Resource url                     |              Resource description               | Supported Methods |      Implementing class      | Implemented |
+| :------------------- | :-------------------------------------------------- | :---------------------------------------------- | :---------------- | :--------------------------- | :---------- |
+| API Root (Blueprint) |                        /api                         | API entry point (prefix for all REST resources) |         -         |             N/A              |     Yes     |
+|     Health Check     |                       /health                       |           Basic service health check            |        GET        |       Flask app route        |     Yes     |
+| Shipments Collection |                   /api/shipments                    |   List all shipments / Create a new shipment    |     GET, POST     |    ShipmentsListResource     |     Yes     |
+|    Shipment Item     |            /api/shipments/<shipment:shipment>      | Retrieve / Update / Delete a specific shipment  | GET, PUT, DELETE  |       ShipmentResource       |     Yes     |
+| Readings Collection  |    /api/shipments/<shipment:shipment>/readings     |       List/Create readings for a shipment       |     GET, POST     |     ReadingsListResource     |     Yes     |
+|     Reading Item     | /api/shipments/<shipment:shipment>/readings/<reading:reading> |      Retrieve a specific reading       |       GET         |       ReadingResource        |     Yes     |
+|   Alerts Collection  |     /api/shipments/<shipment:shipment>/alerts      |        List alerts for a specific shipment      |       GET         |      AlertsListResource      |     Yes     |
+|      Alert Item      | /api/shipments/<shipment:shipment>/alerts/<alert:alert> |      Retrieve / Update a specific alert       |     GET, PUT      |        AlertResource         |     Yes     |
 
 ---
 
@@ -405,14 +407,14 @@ Explain your authentication scheme here. Describe the authentication requirement
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
 
 ---
-We used AI as a proofreading tool to correct typos.
-And to fix something in cache. Because our project structure differs from exercise 2, so it needs something else like `cache.init_app(app)`; and does not need `page` in cache key, since our project currently get all `shipments` from db instead of pagination.
+- We used AI as a proofreading tool to correct typos, and format tables
+- And to fix something in cache. Because our project structure differs from exercise 2, so it needs something else like `cache.init_app(app)`; and does not need `page` in cache key, since our project currently get all `shipments` from db instead of pagination.
+- Also sometimes use AI as a mentor for clarifying missing test 
 
 # Resources allocation
 
 |                                                         **Task**                                                          |            **Student**            | **Estimated time** |
 | :-----------------------------------------------------------------------------------------------------------------------: | :-------------------------------: | :----------------: |
-|                                                           ....                                                            | Sajjad Ghaminejad and Hieu Nguyen |       2 hours      |
 | Improved code quality and refactored duplicate logic (pylint fixes, docstrings, removed unused imports, reduced warnings) |         Sajjad Ghaminejad         |       2 hours      |
 |                       Implemented Readings API (GET, POST, PUT) with validation and DB integration                        |        Sajjad Ghaeminejad         |       5 hours      |
 |                    Implemented Shipment API (GET, POST, PUT, DELETE) with full CRUD and error handling                    |        Sajjad Ghaeminejad         |       7 hours      |
@@ -420,3 +422,4 @@ And to fix something in cache. Because our project structure differs from exerci
 |                Implemented functional tests for Shipments and Readings APIs with full error-case coverage                 |        Sajjad Ghaeminejad         |      10 hours      |
 |                              Review code, improve code, support tasks plan to keep on track                               |            Hieu Nguyen            |    10.5 hours      |
 |                              Updated db_init, and do extras task in this phase, improve code                              |            Hieu Nguyen            |      11 hours      |
+|                       Review others and Implemented Alert APIs and business logic for creating alert                      |            Hieu Nguyen            |       4 hours      |
