@@ -422,3 +422,4 @@ Explain your authentication scheme here. Describe the authentication requirement
 |                              Review code, improve code, support tasks plan to keep on track                               |    Hieu Nguyen     |     10.5 hours     |
 |                              Updated db_init, and do extras task in this phase, improve code                              |    Hieu Nguyen     |      11 hours      |
 |                      Review others and Implemented Alert APIs and business logic for creating alert                       |    Hieu Nguyen     |      4 hours       |
+|                                    Review wiki and readme for dl3 before presentation                                     | Sajjad Ghaeminejad |      2 hours       |
