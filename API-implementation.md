@@ -53,18 +53,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-:pencil2: _List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning_
-
-|    Resource name     |                    Resource url                     |              Resource description               | Supported Methods |      Implementing class      | Implemented |
-| :------------------- | :-------------------------------------------------- | :---------------------------------------------- | :---------------- | :--------------------------- | :---------- |
-| API Root (Blueprint) |                        /api                         | API entry point (prefix for all REST resources) |         -         |             N/A              |     Yes     |
-|     Health Check     |                       /health                       |           Basic service health check            |        GET        |       Flask app route        |     Yes     |
-| Shipments Collection |                   /api/shipments                    |   List all shipments / Create a new shipment    |     GET, POST     |    ShipmentsListResource     |     Yes     |
-|    Shipment Item     |            /api/shipments/<shipment:shipment>      | Retrieve / Update / Delete a specific shipment  | GET, PUT, DELETE  |       ShipmentResource       |     Yes     |
-| Readings Collection  |    /api/shipments/<shipment:shipment>/readings     |       List/Create readings for a shipment       |     GET, POST     |     ReadingsListResource     |     Yes     |
-|     Reading Item     | /api/shipments/<shipment:shipment>/readings/<reading:reading> |      Retrieve a specific reading       |       GET         |       ReadingResource        |     Yes     |
-|   Alerts Collection  |     /api/shipments/<shipment:shipment>/alerts      |        List alerts for a specific shipment      |       GET         |      AlertsListResource      |     Yes     |
-|      Alert Item      | /api/shipments/<shipment:shipment>/alerts/<alert:alert> |      Retrieve / Update a specific alert       |     GET, PUT      |        AlertResource         |     Yes     |
+|    Resource name     |                 Resource url                 |              Resource description               | Supported Methods |  Implementing class   | Implemented |
+| :------------------: | :------------------------------------------: | :---------------------------------------------: | :---------------: | :-------------------: | :---------: |
+| API Root (Blueprint) |                     /api                     | API entry point (prefix for all REST resources) |         -         |          N/A          |     Yes     |
+|     Health Check     |                   /health                    |           Basic service health check            |        GET        |    Flask app route    |     Yes     |
+| Shipments Collection |                /api/shipments                |   List all shipments / Create a new shipment    |     GET, POST     | ShipmentsListResource |     Yes     |
+|    Shipment Item     |          /api/shipments/{shipment}           | Retrieve / Update / Delete a specific shipment  | GET, PUT, DELETE  |   ShipmentResource    |     Yes     |
+| Readings Collection  |      /api/shipments/{shipment}/readings      |       List/Create readings for a shipment       |     GET, POST     | ReadingsListResource  |     Yes     |
+|     Reading Item     | /api/shipments/{shipment}/readings/{reading} |           Retrieve a specific reading           |        GET        |    ReadingResource    |     Yes     |
+|  Alerts Collection   |       /api/shipments/{shipment}/alerts       |       List alerts for a specific shipment       |        GET        |  AlertsListResource   |     Yes     |
+|      Alert Item      |   /api/shipments/{shipment}/alerts/{alert}   |       Retrieve / Update a specific alert        |     GET, PUT      |     AlertResource     |     Yes     |
 
 ---
 
@@ -98,13 +96,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 &nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.</strong>
 </bloquote>
 
-</details>
-
----
-
-:pencil2: _You do not need to write anything in this section, just complete the implementation._
-
----
+## </details>
 
 # RESTful API Testing
 
@@ -162,9 +154,9 @@ Our tests confirmed that after deleting a shipment, subsequent GET requests retu
 
 Test coverage was measured using `pytest-cov`. Current total coverage:
 
-    `Total :93%`
+    `Total :98.1%`
 
-This exceeds the required 90% coverage threshold. Coverage guarantees that:
+This exceeds the required 97% coverage threshold. Coverage guarantees that:
 
 - All implemented endpoints are exercised by tests.
 - Error-handling branches are validated.
@@ -257,10 +249,25 @@ The API is stateless:
 
 ## 4. Connectedness
 
+## 4. Connectedness
+
+The API has a hierarchical structure and resources are linked using predictable URIs.
+
+- Shipments act as parent resources
+- Readings and alerts are child resources associated with a shipment
+
+Examples:
+
+- `/api/shipments/{shipment}`
+- `/api/shipments/{shipment}/readings`
+- `/api/shipments/{shipment}/alerts`
+
+This allows clients to navigate between related resources easily.
+
 When new resources are created using `POST`, the API returns:
 
 - `201 Created`
-- A `Location` header pointing to the URI of the newly created resource.
+- A `Location` header pointing to the URI of the newly created resource
 
 ---
 
@@ -313,15 +320,13 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: _Write your text here_
-
 - 2 converters have been defined:
   - `ShipmentConverter`: converts `shipment_id` on the URL into a `Shipment object`.
   - `ReadingConverter`: converts `reading_id` on URL into `Reading object`.
 - URLs using converters:
-  - /shipments/shipment:shipment: converts `shipment_id` to a `Shipment object`.
-  - /shipments/shipment:shipment/readings: converts `shipment_id` to a `Shipment object`.
-  - /shipments/shipment:shipment/readings/reading:reading: both shipment and reading use converters. It converts `shipment_id` and `reading_id` to `objects`.
+  - `/api/shipments/<shipment:shipment>`: converts `shipment_id` to a `Shipment object`.
+  - `/api/shipments/<shipment:shipment>/readings`: converts `shipment_id` to a `Shipment object`.
+  - `/api/shipments/<shipment:shipment>/readings/<reading:reading>`: both shipment and reading use converters. It converts `shipment_id` and `reading_id` to `objects`.
 - Benefits: helps to make code shorter, reduces duplication of methods. Reduces manual error handling.
 - Trade-off: can make the code harder to read for new developers
 
@@ -339,8 +344,6 @@ Write a short description of your JSON schemas, including key decision making fo
 </details>
 
 ---
-
-:pencil2: _Write your text here_
 
 - The APIs use JSON Schema to validate input data for the resources: Shipment and Reading. Each model has a static `json_schema()` function that returns the schema for validation.
 - The required fields are clearly specified:
@@ -365,14 +368,13 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: _Write your text here_
-
 - The system uses Flask-Caching with FileSystemCache to store server-side cache. The cache is configured in `src/__init__.py`:
   - CACHE_TYPE = "FileSystemCache"
   - CACHE_DIR = instance/cache
 - This helps increase performance for GET endpoints, reducing database query load.
 - `GET /api/shipments` uses cache. Because the shipment list is frequently queried and doesn't require constant updates from the sensors, caching helps reduce the load on the database.
-- Manual Cache Clearing: when data changes occur (POST, PUT, DELETE), the cache will be manually cleared using the _clear_cache() function.
+- Manual Cache Clearing: when data changes occur (POST, PUT, DELETE), the cache will be manually cleared using the \_clear_cache() function.
+
 ---
 
 ### Authentication
@@ -388,8 +390,6 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: _Write your text here_
-
 - Each API Key can be associated with a specific shipment or as an admin key (full privileges). We are currently focusing on endpoints requiring changes to database data:
   - Deleting a shipment: Only allowed with the admin API Key.
   - API Key is sent via header (Shipmenthub-Api-Key: <API_KEY>) for authentication.
@@ -404,22 +404,21 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how.
-
 ---
+
 - We used AI as a proofreading tool to correct typos, and format tables
 - And to fix something in cache. Because our project structure differs from exercise 2, so it needs something else like `cache.init_app(app)`; and does not need `page` in cache key, since our project currently get all `shipments` from db instead of pagination.
-- Also sometimes use AI as a mentor for clarifying missing test 
+- Also sometimes use AI as a mentor for clarifying missing test
 
 # Resources allocation
 
-|                                                         **Task**                                                          |            **Student**            | **Estimated time** |
-| :-----------------------------------------------------------------------------------------------------------------------: | :-------------------------------: | :----------------: |
-| Improved code quality and refactored duplicate logic (pylint fixes, docstrings, removed unused imports, reduced warnings) |         Sajjad Ghaminejad         |       2 hours      |
-|                       Implemented Readings API (GET, POST, PUT) with validation and DB integration                        |        Sajjad Ghaeminejad         |       5 hours      |
-|                    Implemented Shipment API (GET, POST, PUT, DELETE) with full CRUD and error handling                    |        Sajjad Ghaeminejad         |       7 hours      |
-|                  Dockerized API application and configured PostgreSQL integration and DB initialization                   |        Sajjad Ghaeminejad         |     2.5 hours      |
-|                Implemented functional tests for Shipments and Readings APIs with full error-case coverage                 |        Sajjad Ghaeminejad         |      10 hours      |
-|                              Review code, improve code, support tasks plan to keep on track                               |            Hieu Nguyen            |    10.5 hours      |
-|                              Updated db_init, and do extras task in this phase, improve code                              |            Hieu Nguyen            |      11 hours      |
-|                       Review others and Implemented Alert APIs and business logic for creating alert                      |            Hieu Nguyen            |       4 hours      |
+|                                                         **Task**                                                          |    **Student**     | **Estimated time** |
+| :-----------------------------------------------------------------------------------------------------------------------: | :----------------: | :----------------: |
+| Improved code quality and refactored duplicate logic (pylint fixes, docstrings, removed unused imports, reduced warnings) | Sajjad Ghaminejad  |      2 hours       |
+|                       Implemented Readings API (GET, POST, PUT) with validation and DB integration                        | Sajjad Ghaeminejad |      5 hours       |
+|                    Implemented Shipment API (GET, POST, PUT, DELETE) with full CRUD and error handling                    | Sajjad Ghaeminejad |      7 hours       |
+|                  Dockerized API application and configured PostgreSQL integration and DB initialization                   | Sajjad Ghaeminejad |     2.5 hours      |
+|                Implemented functional tests for Shipments and Readings APIs with full error-case coverage                 | Sajjad Ghaeminejad |      10 hours      |
+|                              Review code, improve code, support tasks plan to keep on track                               |    Hieu Nguyen     |     10.5 hours     |
+|                              Updated db_init, and do extras task in this phase, improve code                              |    Hieu Nguyen     |      11 hours      |
+|                      Review others and Implemented Alert APIs and business logic for creating alert                       |    Hieu Nguyen     |      4 hours       |
