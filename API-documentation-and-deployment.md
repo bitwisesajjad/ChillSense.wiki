@@ -240,9 +240,8 @@ Claude was used during this deliverable to help proofread the documentation. The
 
 # Resources allocation
 
-|               **Task**               |    **Student**     | **Estimated time** |
-| :----------------------------------: | :----------------: | :----------------: | --- |
-| OpenAPI documentation (openapi.yaml) | Sajjad Ghaeminejad |      16 hours      |
-|          Wiki documentation          | Sajjad Ghaeminejad |      3 hours       |     |
-|           Cloud deployment           | Sajjad Ghaeminejad |  ??? not done yet  | ... |
-|                                      |                    |                    |
+| Task                                 | Student            | Estimated Time |
+| ------------------------------------ | ------------------ | -------------- |
+| OpenAPI documentation (openapi.yaml) | Sajjad Ghaeminejad | 16 hours       |
+| Wiki documentation                   | Sajjad Ghaeminejad | 3 hours        |
+| Cloud deployment                     | Sajjad Ghaeminejad | Not done yet   |
