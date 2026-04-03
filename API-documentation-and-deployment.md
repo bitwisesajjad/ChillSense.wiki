@@ -1,40 +1,5 @@
 # Important information for Deadline 4
 
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 4** _(see course information at [Lovelace](http://lovelace.oulu.fi))_
-
----
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
-</summary>
-
-<bloquote>
-In this chapter, the students&nbsp;<strong>are going to make the API available for others to use. To that end, they are going to write documentation and deploy the API in a network infrastucture to make it available for others to sue</strong>
-
-<h3>SECTION GOALS: </h3>
-<ul>
-<li>Write API documentation</li>
-<li>Deploy an API in an infrastucture (either Docker or server)</li>
-</ul>
-
-</details>
-
----
-
-<details>
-<summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 19 points)</strong>
-</summary>
-
-<bloquote>
-You can get a maximum of 19 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
-
-</details>
-
----
-
 # RESTful API documentation
 
 ## API Documentation
@@ -50,8 +15,6 @@ The API is documented using OpenAPI 3.0.3 and served live through Flasgger. You 
 The documentation covers all endpoints, request/response schemas, error codes, authentication, and includes examples for every response variation. The `openapi.yaml` file lives in the project root and is loaded by Flasgger at startup.
 
 # Web API deployment
-
-**NOTE: This section might have some changes along the course, please stay tunned to possible modifications. They will be discussed in Discord / Lovelace**
 
 ## Deployment architecture
 
@@ -81,27 +44,21 @@ Client (HTTP)
 
 ### Tools description
 
-**Docker** is used to containerize each service so the environment is reproducible on different machines. Without containers, for deploying we have to manually instal the right Python version, database, and all dependencies on the target server and hope nothing conflicts. The alternative would be a Python virtual environment directly on the VM, but that's more risky and can also break. Docker solves this.
+**- Docker** is used to containerize each service so the environment is reproducible on different machines. Without containers, for deploying we have to manually instal the right Python version, database, and all dependencies on the target server and hope nothing conflicts. The alternative would be a Python virtual environment directly on the VM, but that's more risky and can also break. Docker solves this.
 
-**Docker Compose** orchestrates the multi-container setup. Instead of starting NGINX, the API, and PostgreSQL as three separate `docker run` commands with all the right flags, Compose reads a single `docker-compose.prod.yml` file and handles networking, volumes, and startup order automatically. The alternative would be Kubernetes, which is too much for a project of this size.
+**- Docker Compose** orchestrates the multi-container setup. Instead of starting NGINX, the API, and PostgreSQL as three separate `docker run` commands with all the right flags, Compose reads a single `docker-compose.prod.yml` file and handles networking, volumes, and startup order automatically. The alternative would be Kubernetes, which is too much for a project of this size.
 
-**NGINX** acts as a reverse proxy sitting in front of Gunicorn. It handles incoming HTTP traffic on port 80 and forwards requests with the `/api/` prefix to the Flask app. It also handles things like request buffering so Gunicorn workers aren't sitting idle waiting for slow clients to finish sending their request. Alternatives are Apache and Caddy — Apache is the older standard, Caddy is simpler to configure for HTTPS, but NGINX is the most common choice for Flask deployments and what the course material uses.
+**- NGINX** acts as a reverse proxy sitting in front of Gunicorn. It handles incoming HTTP traffic on port 80 and forwards requests with the `/api/` prefix to the Flask app. It also handles things like request buffering so Gunicorn workers aren't sitting idle waiting for slow clients to finish sending their request. Alternatives are Apache and Caddy — Apache is the older standard, Caddy is simpler to configure for HTTPS, but NGINX is the most common choice for Flask deployments and what the course material uses.
 
-**Gunicorn** is the WSGI application server that actually runs the Flask code. Flask's built-in development server is single-threaded and not meant for real traffic — it's fine for `flask run` locally but will handle one request at a time in production. Gunicorn spawns multiple worker processes so the API can handle the ongoing requests. Alternatives are uWSGI and Waitress. uWSGI is more configurable but also more complex to set up. Waitress is simpler but less commonly used with Flask.
+**- Gunicorn** is the WSGI application server that actually runs the Flask code. Flask's built-in development server is single-threaded and not meant for real traffic — it's fine for `flask run` locally but will handle one request at a time in production. Gunicorn spawns multiple worker processes so the API can handle the ongoing requests. Alternatives are uWSGI and Waitress. uWSGI is more configurable but also more complex to set up. Waitress is simpler but less commonly used with Flask.
 
-**Flask** is the web framework the API is built on. It handles routing, request parsing, and response generation. We already covered it in the implementation deliverable.
+**- Flask** is the web framework the API is built on. It handles routing, request parsing, and response generation. We already covered it in the implementation deliverable.
 
-**PostgreSQL** is the production database. SQLite was used in development but it doesn't handle concurrent writes well, so PostgreSQL is the standard choice for anything that is toward production. Alternatives are MySQL/MariaDB. We chose PostgreSQL because it's what the course exercises used and it integrates cleanly with SQLAlchemy.
+**- PostgreSQL** is the production database. SQLite was used in development but it doesn't handle concurrent writes well, so PostgreSQL is the standard choice for anything that is toward production. Alternatives are MySQL/MariaDB. We chose PostgreSQL because it's what the course exercises used and it integrates cleanly with SQLAlchemy.
 
-**Flask-Caching** is used to cache the `GET /api/shipments` response. Without it every request hits the database even when nothing has changed. The cache is invalidated when a new shipment is created or an existing one is updated. Alternatives include Redis-based caching (more powerful, external service) or manual response caching.
+**- Flask-Caching** is used to cache the `GET /api/shipments` response. Without it every request hits the database even when nothing has changed. The cache is invalidated when a new shipment is created or an existing one is updated. Alternatives include Redis-based caching (more powerful, external service) or manual response caching.
 
-**Flasgger** serves the OpenAPI documentation at `/apidocs/`. It reads the `openapi.yaml` file from the project root and renders it through Swagger UI so we can browse and test the API in a browser. The alternative would be hosting the YAML file separately and using the standalone Swagger UI Docker image, but Flasgger integrates directly with Flask which keeps everything simpler.
-
----
-
-:pencil2: _Add your text here_
-
----
+**- Flasgger** serves the OpenAPI documentation at `/apidocs/`. It reads the `openapi.yaml` file from the project root and renders it through Swagger UI so we can browse and test the API in a browser. The alternative would be hosting the YAML file separately and using the standalone Swagger UI Docker image, but Flasgger integrates directly with Flask which keeps everything simpler.
 
 ## Deployment
 
