@@ -20,7 +20,7 @@ The documentation covers all endpoints, request/response schemas, error codes, a
 
 ### Overview
 
-The production setup has four components running inside Docker containers, all managed by Docker Compose. The client never talks directly to the Flask app. Insteaqd, requests go through NGINX first and then NGIX forwards them to Gunicorn. After this, it runs the actual Flask code. PostgreSQL runs in its own container with a persistent volume so data survives restarts.
+The production setup has four components running inside Docker containers, all managed by Docker Compose. The client never talks directly to the Flask app. Instead, requests go through NGINX first and then NGINX forwards them to Gunicorn. After that, it runs the actual Flask code. PostgreSQL runs in its own container with a persistent volume so data survives restarts.
 
 All of these run on the same Docker network that Docker Compose creates. NGINX and the Flask/Gunicorn container communicate on this internal network. Actuallt, only NGINX is exposed to the outside on port 80. PostgreSQL is not exposed at all outside the Docker network.
 
@@ -193,12 +193,15 @@ The API will be accessible on port 80 of the host machine.
 
 # Use of AI
 
-Claude was used during this deliverable to help proofread the documentation. The OpenAPI file, Dockerfiles, NGINX config, and Flask code were written by the team. AI was used to check whether they were complete and meet all the criteria of the deliverable 4.
+Claude was used during this deliverable to help proofread the documentation. The OpenAPI file, Dockerfile, docker-compose files, NGINX config, and Flask code were written by the team. AI was used to check whether they were complete and meet all the criteria of the deliverable 4.
 
 # Resources allocation
 
-| Task                                 | Student            | Estimated Time |
-| ------------------------------------ | ------------------ | -------------- |
-| OpenAPI documentation (openapi.yaml) | Sajjad Ghaeminejad | 16 hours       |
-| Wiki documentation                   | Sajjad Ghaeminejad | 3 hours        |
-| Cloud deployment                     | Sajjad Ghaeminejad | Not done yet   |
+| Task                                                      | Student            | Estimated Time |
+| --------------------------------------------------------- | ------------------ | -------------- |
+| OpenAPI documentation (openapi.yaml)                      | Sajjad Ghaeminejad | 16 hours       |
+| Wiki documentation                                        | Sajjad Ghaeminejad | 3 hours        |
+| Cloud deployment                                          | Sajjad Ghaeminejad | Not done yet   |
+| Pre-deploy: Application server (Gunicorn, Nginx), Docker  | Hieu Nguyen        | 10 hours       |
+| Pre-deploy: Monitor and control system                    | Hieu nguyen        | 2 hours        |
+| Review code and report, discuss issues                    | Hieu nguyen        | 4 hours        |
