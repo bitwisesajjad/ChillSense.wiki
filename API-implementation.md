@@ -230,7 +230,6 @@ The API uses HTTP methods consistently and according to REST principles.
 ### Reading Item
 
 - `GET /api/shipments/<shipment>/readings/<reading>` Retrieve a reading
-- `PUT /api/shipments/<shipment>/readings/<reading>` Update a reading
 
 Each HTTP method has a clear and consistent responsibility across resources.
 
@@ -320,13 +319,16 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-- 2 converters have been defined:
+- 3 converters have been defined:
   - `ShipmentConverter`: converts `shipment_id` on the URL into a `Shipment object`.
   - `ReadingConverter`: converts `reading_id` on URL into `Reading object`.
+  - `AlertConverter`: converts `alert_id` on URL into an `Alert object`.
 - URLs using converters:
   - `/api/shipments/<shipment:shipment>`: converts `shipment_id` to a `Shipment object`.
   - `/api/shipments/<shipment:shipment>/readings`: converts `shipment_id` to a `Shipment object`.
-  - `/api/shipments/<shipment:shipment>/readings/<reading:reading>`: both shipment and reading use converters. It converts `shipment_id` and `reading_id` to `objects`.
+  - `/api/shipments/<shipment:shipment>/readings/<reading:reading>`: both shipment and reading use converters.
+  - `/api/shipments/<shipment:shipment>/alerts`: converts `shipment_id` to a `Shipment object`.
+  - `/api/shipments/<shipment:shipment>/alerts/<alert:alert>`: both shipment and alert use converters.
 - Benefits: helps to make code shorter, reduces duplication of methods. Reduces manual error handling.
 - Trade-off: can make the code harder to read for new developers
 
@@ -348,7 +350,7 @@ Write a short description of your JSON schemas, including key decision making fo
 - The APIs use JSON Schema to validate input data for the resources: Shipment and Reading. Each model has a static `json_schema()` function that returns the schema for validation.
 - The required fields are clearly specified:
   - Shipment: name, origin, and destination are mandatory.
-  - Reading: temp and shipment_id are mandatory.
+  - Reading: temp is mandatory. shipment_id is injected server-side from the URL and is not required in the request body.
 - And the data types of each field are clearly defined as string, number etc.
 - Reasons for choosing validation: ensures data is valid before adding to the database, facilitates debugging with detailed error codes for both developers and clients.
 - Comment: Pydantic maybe a good alternative to consider.
@@ -415,7 +417,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 |                                                         **Task**                                                          |    **Student**     | **Estimated time** |
 | :-----------------------------------------------------------------------------------------------------------------------: | :----------------: | :----------------: |
 | Improved code quality and refactored duplicate logic (pylint fixes, docstrings, removed unused imports, reduced warnings) | Sajjad Ghaminejad  |      2 hours       |
-|                       Implemented Readings API (GET, POST, PUT) with validation and DB integration                        | Sajjad Ghaeminejad |      5 hours       |
+|                          Implemented Readings API (GET, POST) with validation and DB integration                          | Sajjad Ghaeminejad |      5 hours       |
 |                    Implemented Shipment API (GET, POST, PUT, DELETE) with full CRUD and error handling                    | Sajjad Ghaeminejad |      7 hours       |
 |                  Dockerized API application and configured PostgreSQL integration and DB initialization                   | Sajjad Ghaeminejad |     2.5 hours      |
 |                Implemented functional tests for Shipments and Readings APIs with full error-case coverage                 | Sajjad Ghaeminejad |      10 hours      |

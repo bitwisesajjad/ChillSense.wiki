@@ -4,15 +4,15 @@
 
 ## API Documentation
 
-The API is documented using OpenAPI 3.0.3 and served live through Flasgger. You can view the full interactive documentation at:
+The API is documented using OpenAPI 3.0.3. The `openapi.yaml` file lives in the project root and can be loaded into any OpenAPI viewer such as the Swagger Editor at https://editor.swagger.io to browse and test the API.
 
 ---
 
-**[http://\<public-ip\>/apidocs/](http://will-be-added-afer-approval!/apidocs/)**
+**[http://\<public-ip\>/api/shipments](http://will-be-added-after-approval!)**
 
 ---
 
-The documentation covers all endpoints, request/response schemas, error codes, authentication, and includes examples for every response variation. The `openapi.yaml` file lives in the project root and is loaded by Flasgger at startup.
+The documentation covers all endpoints, request/response schemas, error codes, authentication, and includes examples for every response variation. The `openapi.yaml` file lives in the project root.
 
 # Web API deployment
 
@@ -58,8 +58,6 @@ Client (HTTP)
 
 **- Flask-Caching** is used to cache the `GET /api/shipments` response. Without it every request hits the database even when nothing has changed. The cache is invalidated when a new shipment is created or an existing one is updated. Alternatives include Redis-based caching (more powerful, external service) or manual response caching.
 
-**- Flasgger** serves the OpenAPI documentation at `/apidocs/`. It reads the `openapi.yaml` file from the project root and renders it through Swagger UI so we can browse and test the API in a browser. The alternative would be hosting the YAML file separately and using the standalone Swagger UI Docker image, but Flasgger integrates directly with Flask which keeps everything simpler.
-
 ## Deployment
 
 ### Monitor and control system
@@ -71,15 +69,22 @@ The relevant part of `docker-compose.prod.yml`:
 ```yaml
 services:
   api:
-    restart: always
+    restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 ```
 
-`restart: always` means Docker will automatically restart the container if it stops for any reason, including crashes or after a host reboot. The health check hits the `/health` endpoint every 30 seconds. If it fails 3 times in a row Docker marks the container as unhealthy.
+`restart: unless-stopped` means Docker will automatically restart the container if it stops for any reason, but not if it was manually stopped. The health check uses Python's built-in `urllib` to hit the `/health` endpoint every 10 seconds. If it fails 5 times in a row Docker marks the container as unhealthy.
 
 In order to check the current status of all containers, run the following line:
 
@@ -122,35 +127,51 @@ The project has two Docker Compose files for different purposes.
 #### Dockerfile
 
 ```dockerfile
-FROM python:3.13-alpine
-WORKDIR /opt/chillsense
-COPY . .
-RUN pip install .
-CMD ["gunicorn", "-w", "3", "-b", "0.0.0.0:5000", "app:create_app()"]
+FROM python:3.11-slim AS base
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src ./src
+EXPOSE 5000
+
+FROM base AS dev
+
+FROM base AS prod
 ```
 
-Alpine is used to keep the image size small. The app is installed with `pip install .` which reads `pyproject.toml`. Gunicorn is started with 3 workers listening on all interfaces inside the container at port 5000.
+The image is based on python:3.11-slim. Dependencies are installed from `requirements.txt`. The Dockerfile has two build targets — `dev` for local development and `prod` for production. The actual run command is passed in via Docker Compose.
 
 #### NGINX configuration
 
-NGINX is configured to listen on port 80 and proxy all requests starting with `/api/` to the Flask container. It also serves the Flasgger docs at `/apidocs/`.
+NGINX is configured to listen on port 80 and proxy all requests starting with `/api/` to the Flask container. NGINX is configured to listen on port 80 and proxy all requests starting with `/api/` to the Flask container.
 
 The relevant part of `nginx/nginx.conf`:
 
 ```nginx
-server {
+events {}
+
+http {
+  server {
     listen 80;
 
-    location /api/ {
-        proxy_pass http://api:5000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
+    location = / {
+      default_type text/html;
+      return 200 "<html><body><div>TODO: Serve static files or React app here.</div></body></html>";
     }
 
-    location /apidocs/ {
-        proxy_pass http://api:5000;
-        proxy_set_header Host $host;
+    location /api/ {
+      proxy_http_version 1.1;
+      proxy_set_header Host $host;
+      proxy_redirect off;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection 'upgrade';
+      proxy_pass http://api:5000;
     }
+  }
 }
 ```
 
@@ -161,18 +182,22 @@ server {
 PostgreSQL runs as a separate container. The data directory is mounted to a named Docker volume so the database persists if the container is recreated:
 
 ```yaml
-db:
-  image: postgres:16
+postgres-db:
+  image: postgres:15-alpine
+  restart: unless-stopped
+  container_name: postgres-db
   environment:
-    POSTGRES_USER: chillsense
-    POSTGRES_PASSWORD: ${DB_PASSWORD}
-    POSTGRES_DB: chillsense
+    POSTGRES_USER: user
+    POSTGRES_PASSWORD: password
+    POSTGRES_DB: coldchain
   volumes:
-    - postgres_data:/var/lib/postgresql/data
-  restart: always
+    - ./postgres/data:/var/lib/postgresql/data
+    - ./postgres/init:/docker-entrypoint-initdb.d
+  ports:
+    - 5432:5432
 ```
 
-The `postgres_data` volume is managed by Docker and will survive `docker compose down` unless you explicitly run `docker compose down -v`.
+The database files are persisted using a bind mount to `./postgres/data` on the host. This means the data survives container restarts but you need to manually delete that directory if you want a clean reset.
 
 #### Building and running in production
 
