@@ -8,7 +8,7 @@ The API is documented using OpenAPI 3.0.3. The `openapi.yaml` file lives in the 
 
 ---
 
-**[http://\<public-ip\>/api/shipments](http://will-be-added-after-approval!)**
+**[http://34.88.97.198:5001/api/shipments](http://34.88.97.198:5001/api/shipments)**
 
 ---
 
@@ -205,8 +205,8 @@ The database files are persisted using a bind mount to `./postgres/data` on the 
 # build and start all containers in the background
 docker compose -f docker-compose.prod.yml up --build -d
 
-# initialize the database (first time only)
-docker compose -f docker-compose.prod.yml exec api flask --app=app init-db
+# seed the database (first time only)
+docker compose -f docker-compose.prod.yml exec api python db_init.py
 
 # check everything is running
 docker compose -f docker-compose.prod.yml ps
@@ -226,7 +226,7 @@ Claude was used during this deliverable to help proofread the documentation. The
 | -------------------------------------------------------- | ------------------ | -------------- |
 | OpenAPI documentation (openapi.yaml)                     | Sajjad Ghaeminejad | 16 hours       |
 | Wiki documentation                                       | Sajjad Ghaeminejad | 3 hours        |
-| Cloud deployment                                         | Sajjad Ghaeminejad | Not done yet   |
+| Cloud deployment                                         | Sajjad Ghaeminejad | 4 hours        |
 | Pre-deploy: Application server (Gunicorn, Nginx), Docker | Hieu Nguyen        | 10 hours       |
 | Pre-deploy: Monitor and control system                   | Hieu nguyen        | 2 hours        |
 | Review code and report, discuss issues                   | Hieu nguyen        | 4 hours        |
