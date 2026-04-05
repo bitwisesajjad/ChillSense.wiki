@@ -222,11 +222,11 @@ Claude was used during this deliverable to help proofread the documentation. The
 
 # Resources allocation
 
-| Task                                                      | Student            | Estimated Time |
-| --------------------------------------------------------- | ------------------ | -------------- |
-| OpenAPI documentation (openapi.yaml)                      | Sajjad Ghaeminejad | 16 hours       |
-| Wiki documentation                                        | Sajjad Ghaeminejad | 3 hours        |
-| Cloud deployment                                          | Sajjad Ghaeminejad | Not done yet   |
-| Pre-deploy: Application server (Gunicorn, Nginx), Docker  | Hieu Nguyen        | 10 hours       |
-| Pre-deploy: Monitor and control system                    | Hieu nguyen        | 2 hours        |
-| Review code and report, discuss issues                    | Hieu nguyen        | 4 hours        |
+| Task                                                     | Student            | Estimated Time |
+| -------------------------------------------------------- | ------------------ | -------------- |
+| OpenAPI documentation (openapi.yaml)                     | Sajjad Ghaeminejad | 16 hours       |
+| Wiki documentation                                       | Sajjad Ghaeminejad | 3 hours        |
+| Cloud deployment                                         | Sajjad Ghaeminejad | Not done yet   |
+| Pre-deploy: Application server (Gunicorn, Nginx), Docker | Hieu Nguyen        | 10 hours       |
+| Pre-deploy: Monitor and control system                   | Hieu nguyen        | 2 hours        |
+| Review code and report, discuss issues                   | Hieu nguyen        | 4 hours        |
