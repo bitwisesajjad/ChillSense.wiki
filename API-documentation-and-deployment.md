@@ -29,7 +29,7 @@ All of these run on the same Docker network that Docker Compose creates. NGINX a
 ```
 Client (HTTP)
      |
-  [ NGINX container ]   port 80
+  [ NGINX container ]   host port 5001 → container port 80
      |   reverse proxy, forwards /api/ requests
      |   HTTP on Docker internal network
   [ Gunicorn + Flask container ]   port 5000
@@ -40,7 +40,7 @@ Client (HTTP)
   [ Docker volume ]   persistent data storage
 ```
 
----
+![Architecture diagram](chillsense_architecture_fixed.svg)
 
 ### Tools description
 
