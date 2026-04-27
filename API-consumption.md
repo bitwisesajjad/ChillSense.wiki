@@ -192,7 +192,16 @@ to be added!!!!!!!!!!!!!!!
 
 ---
 
-:pencil2: _Do not need to write anything here. Implement your service_
+:pencil2: **Attribution for auxiliary service implementation**
+
+I collaborated with GitHub Copilot in all tasks for the auxiliary service.
+I used Copilot as a partner to discuss ideas and cross-check work from service design, database work, implementation, testing, and reporting.
+For testing and `openapi.yaml`, Copilot helped me automate more effectively, so I spent less manual effort there.
+
+Related auxiliary-service documentation:
+
+- [Alert Dispatcher README](../ChillSense/ALERT_DISPATCHER_README.md)
+- [Alert Dispatcher Operations Guide](../ChillSense/ALERT_DISPATCHER_OPERATIONS.md)
 
 ---
 
@@ -214,3 +223,5 @@ to be added!!!!!!!!!!!!!!!
 |                     Shared `api.js` module (one fetch helper per endpoint, error handling)                      |   Sajjad    |         1h         |
 |       Client browser test suite (4 test pages, 63 tests covering API calls, render functions, edge cases)       |   Sajjad    |         3h         |
 |                             Wiki diagrams, Client `README.md` and DL5 wiki content                              |   Sajjad    |         4h         |
+|                             Auxiliary service implementation                                                    |   Hieu      |  ~2 working days   |
+|                             Review, and support client side                                                     |   Hieu      |    a few hours     |
