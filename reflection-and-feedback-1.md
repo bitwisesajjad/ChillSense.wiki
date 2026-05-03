@@ -52,8 +52,10 @@ Sajjad Ghaeminejad
 ## Future Work
 
 If I had to do it all again, I would definitely make some changes to improve the project.
+
 For the APIs, I think the most useful change would be to add hypermedia controls. Right now, we have hardcoded the url paths in `api.js` which means if we change anything in the route structure, we have to update both sides.
 Another thing that should be added is pagination. Now, `GET /api/shipments` and `GET /api/shipments/{id}/readings` give us long shipments and readings lists that keeps growing. FInally, at some point the resonse will be too heavy. We can add `?page=` to easily solve this issue without breaking the clients much.
+
 Authentication on more endpoints is also a good improvement. In our implementation only `DELETE /shipments/{id}` needs `Shipmenthub-Api-Key` the header. To create shipments and readings no autherntication is needed. While it really made testing and developing much easier, it is not realistic.
 As for the client, right now the charts and alerts are updated every few seconds and this is too wasteful and causes too much latency. if instead of this polling on shipment detail page a server-sent events or webhooks are implemented, it can get rid of this unwanted latency.
 
