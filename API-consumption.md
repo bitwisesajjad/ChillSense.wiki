@@ -69,7 +69,7 @@ sensor.
 The client has three pages, all sharing a common top navigation bar. The
 diagram below shows the main layout zones for each page in wireframe form.
 
-![GUI layout](../client/diagrams/gui_layout.svg)
+![GUI layout](client/diagrams/gui_layout.svg)
 
 **Dashboard (`index.html`)**: a summary bar with four stat cards (total
 shipments, active, unresolved alerts, latest alert message), followed by a
@@ -100,7 +100,7 @@ The diagram below shows how a user navigates between the three pages and
 what in-page actions are available on each. Solid arrows mean navigation,
 dashed lines mean an action panel belongs to the page above it.
 
-![Screen workflow](../client/diagrams/screen_workflow.svg)
+![Screen workflow](client/diagrams/screen_workflow.svg)
 
 The expected flow during a normal session: the user lands on the dashboard,
 spots a shipment with unresolved alerts in the summary bar, clicks the
@@ -134,7 +134,7 @@ handling on every fetch call, data shaping for the chart and summary bar,
 and the render output of every table, badge, and popup.
 
 Setup, run, and configuration instructions are in
-[client/README.md](../client/README.md). The same file documents the
+[client/README.md](client/README.md). The same file documents the
 single line in `client/api.js` that needs changing when pointing the
 client at the production VM rather than localhost.
 
@@ -145,13 +145,13 @@ unresolved alert, and the latest alert message. The shipments table
 shows status badges and an alert count pill on the row that has the
 unresolved alert.
 
-![Screen workflow](../client/dashboard.png)
+![Screen workflow](client/dashboard.png)
 
 **Map view**: routes drawn between origin/destination cities, colored
 green when safe and red when there are unresolved alerts, with a popup
 opened on the Pfizer shipment showing latest temp and alert count.
 
-![Screen workflow](../client/map.png)
+![Screen workflow](client/map.png)
 
 **Shipment detail**: full detail page for shipment #1 (Truck-001 /
 Pfizer). The temperature chart shows the readings with the min/max
@@ -159,7 +159,7 @@ threshold lines, the readings table is sorted newest first, the alerts
 table has a resolved and an unresolved alert with the Resolve button, and
 the sensor simulator card sits at the bottom.
 
-![Screen workflow](../client/shipment_details.png)
+![Screen workflow](client/shipment_details.png)
 
 ## Auxiliary service implementation
 
