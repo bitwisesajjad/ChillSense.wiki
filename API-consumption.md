@@ -50,7 +50,7 @@ the mock-sensor service that pushes readings into the API independently of
 the client. The simulator on the detail page is a manual stand-in for the
 sensor.
 
-![Use case diagram](../client/diagrams/use_case.svg)
+![Use case diagram](client/diagrams/use_case.svg)
 
 | Use case             | API resource(s) used                                                                              |
 | -------------------- | ------------------------------------------------------------------------------------------------- |
