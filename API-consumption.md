@@ -133,9 +133,9 @@ test pages with 63 tests in total, covering URL construction, error
 handling on every fetch call, data shaping for the chart and summary bar,
 and the render output of every table, badge, and popup.
 
-Setup, run, and configuration instructions are in
-[client/README.md](client/README.md). The same file documents the
-single line in `client/api.js` that needs changing when pointing the
+Set up, run, and configuration instructions are in
+[client/client-README.md](https://github.com/bitwisesajjad/ChillSense/blob/main/client/client_README.md).
+The same file documents the single line in `client/api.js` that needs changing when pointing the
 client at the production VM rather than localhost.
 
 ### Screenshots
