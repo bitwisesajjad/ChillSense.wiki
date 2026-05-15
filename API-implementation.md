@@ -408,28 +408,6 @@ Explain your authentication scheme here. Describe the authentication requirement
 - And to fix something in cache. Because our project structure differs from exercise 2, so it needs something else like `cache.init_app(app)`; and does not need `page` in cache key, since our project currently get all `shipments` from db instead of pagination.
 - Also sometimes use AI as a mentor for clarifying missing test
 
-Anthropic's Claude (April 2026) was used as a coding assistant when doing the client work. To be specific about what that covered:
-
-- **JavaScript**: Claude helped draft and refactor parts of `api.js`,
-  `index.js`, `map.js` and `shipment.js`. The overall structure (one
-  fetch helper per endpoint, page scripts that import from `api.js`,
-  render functions kept separate from fetch logic) was decided first,
-  then Claude was used to fill in implementations and suggest cleaner
-  versions of code I had already written. Every change was read,
-  adjusted, and tested before being kept.
-- **Test design**: tests were written first using TDD. Claude helped
-  shape the browser-based test harness (the green/red row UI, how to
-  stub `window.fetch`) and was used as a sounding board for which
-  cases to cover per module. The actual assertions and the list of
-  what each test checks were decided based on the API contract and
-  the rubric, not generated wholesale.
-- **Diagrams**: the three SVGs in `diagrams/` (use case, GUI layout,
-  screen workflow) were generated with Claude and then fixed
-  by describing visual issues (overlapping labels, line routing,
-  spacing) until the layout looked right. Typical prompts were things like
-  "fix the label overlap in this SVG".
-  ***
-
 |                                                         **Task**                                                          |    **Student**     | **Estimated time** |
 | :-----------------------------------------------------------------------------------------------------------------------: | :----------------: | :----------------: |
 | Improved code quality and refactored duplicate logic (pylint fixes, docstrings, removed unused imports, reduced warnings) | Sajjad Ghaminejad  |      2 hours       |
